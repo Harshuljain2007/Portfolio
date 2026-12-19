@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project entry managed by the administrator and publicly visible only when published.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "fullDescription": { "type": "string", "maxLength": 6000 },
+        "problemStatement": { "type": "string", "maxLength": 3000 },
+        "solution": { "type": "string", "maxLength": 3000 },
+        "objectives": { "type": "array", "description": "Up to 12 concise project objectives." },
+        "features": { "type": "array", "description": "Up to 16 key project features." },
+        "architecture": { "type": "string", "maxLength": 3000 },
+        "challenges": { "type": "string", "maxLength": 3000 },
+        "futureImprovements": { "type": "string", "maxLength": 3000 },
+        "technologies": { "type": "array", "description": "Up to 20 technology names." },
+        "thumbnail": { "type": "string", "maxLength": 600 },
+        "gallery": { "type": "array", "description": "Up to 10 screenshot image URLs." },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "liveDemoUrl": { "type": "string", "maxLength": 500 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Data Science",
+            "Web Development",
+            "Full Stack Development",
+            "Automation",
+            "Experiments",
+            "Other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Planning", "In Progress", "Completed", "Research", "Archived"]
+        },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "title",
+        "slug",
+        "shortDescription",
+        "category",
+        "status",
+        "featured",
+        "published",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "A technical skill organized by category without fabricated proficiency percentages.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Programming",
+            "AI & Machine Learning",
+            "Data Science",
+            "Frontend Development",
+            "Backend Development",
+            "Databases",
+            "Developer Tools"
+          ]
+        },
+        "notes": { "type": "string", "maxLength": 240 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "category", "displayOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Education, experience, research, or learning timeline entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "entryType": {
+          "type": "string",
+          "enum": ["Education", "Experience", "Projects", "Research", "Learning Milestone"]
+        },
+        "location": { "type": "string", "maxLength": 120 },
+        "startDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "current": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "highlights": { "type": "array", "description": "Up to 10 concise highlight points." },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "title",
+        "organization",
+        "entryType",
+        "startDate",
+        "current",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Certification, hackathon, award, or learning milestone.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "issuer": { "type": "string", "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Certifications", "Hackathons", "Achievements", "Learning Milestones", "Projects"]
+        },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "credentialUrl": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["title", "category", "date", "displayOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Publicly approved portfolio profile details controlled solely by the admin.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "shortIntro": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "aboutIntro": { "type": "string", "maxLength": 3000 },
+        "educationSummary": { "type": "string", "maxLength": 1500 },
+        "aiInterests": { "type": "string", "maxLength": 1500 },
+        "technicalJourney": { "type": "string", "maxLength": 2500 },
+        "currentFocus": { "type": "string", "maxLength": 1500 },
+        "careerInterests": { "type": "string", "maxLength": 1500 },
+        "location": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "linkedinUrl": { "type": "string", "maxLength": 500 },
+        "resumeUrl": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["fullName", "headline", "shortIntro", "updatedAt", "updatedBy"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inbound inquiry submitted through the public contact form; readable only by the administrator.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "senderEmail": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "subject", "message", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin UID registry managed solely via Firebase Console.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "Portfolio projects. Public read allowed strictly where published == true. Writes restricted to authorized admin."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "Skill" },
+      "description": "Categorized technical skills. Public read allowed. Writes restricted to authorized admin."
+    },
+    "/experience/{experienceId}": {
+      "schema": { "$ref": "Experience" },
+      "description": "Education and experience timeline entries. Public read allowed. Writes restricted to authorized admin."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "Achievement" },
+      "description": "Certifications, hackathons, and milestones. Public read allowed. Writes restricted to authorized admin."
+    },
+    "/profile/{profileId}": {
+      "schema": { "$ref": "Profile" },
+      "description": "Public profile document at /profile/public. Writes restricted to authorized admin."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "ContactMessage" },
+      "description": "Contact form submissions. Public validated create; read/update/delete restricted strictly to admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Authorized Firebase UID allowlist. Read own doc only; client writes denied."
+    }
+  }
+}
