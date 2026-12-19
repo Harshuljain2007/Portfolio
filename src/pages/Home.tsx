@@ -7,7 +7,7 @@ import { ProjectCard } from '@/src/components/projects/ProjectCard';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { HERO_VISUAL_URL, SKILL_CATEGORIES } from '@/src/lib/constants';
 import { getPublishedProjects, getSkills } from '@/src/lib/firestore';
-import { safeExternalHref } from '@/src/lib/validation';
+import { resolveAssetUrl, safeExternalHref } from '@/src/lib/validation';
 import type { Project, Skill } from '@/src/types/portfolio';
 
 export function Home() {
@@ -184,7 +184,7 @@ export function Home() {
             >
               <div className="relative w-full min-h-[280px] sm:min-h-[340px] lg:min-h-full rounded-2xl overflow-hidden portfolio-surface">
                 <img
-                  src={HERO_VISUAL_URL}
+                  src={resolveAssetUrl(HERO_VISUAL_URL)}
                   alt="Abstract dark glass architectural monolith illuminated by subtle violet and cobalt light"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"

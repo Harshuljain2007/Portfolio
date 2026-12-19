@@ -75,6 +75,16 @@ export function safeExternalHref(url: string): string | null {
   }
 }
 
+export function resolveAssetUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/')) {
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    return `${base}${trimmed}`;
+  }
+  return trimmed;
+}
+
 export function formatTimestamp(ts?: { toDate?: () => Date } | null): string {
   if (!ts || typeof ts.toDate !== 'function') return '';
   try {

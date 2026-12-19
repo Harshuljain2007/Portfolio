@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import { LoadingState } from '@/src/components/common/LoadingState';
 import { useAuth } from '@/src/contexts/AuthContext';
@@ -42,12 +42,12 @@ export function AdminGuard({ children }: { children: ReactNode }) {
             >
               Sign Out
             </button>
-            <a
-              href="/"
+            <Link
+              to="/"
               className="px-5 py-2.5 text-sm font-medium rounded-lg border border-white/15 text-white hover:border-white/30 transition-colors"
             >
               Return Home
-            </a>
+            </Link>
           </div>
         </div>
       </div>

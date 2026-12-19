@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Layers } from 'lucide-react';
+import { resolveAssetUrl } from '@/src/lib/validation';
 
 interface ProjectArtworkProps {
   src?: string;
@@ -24,12 +25,13 @@ export function ProjectArtwork({
   aspectClass = 'aspect-[4/3]',
 }: ProjectArtworkProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = src ? resolveAssetUrl(src) : '';
 
-  if (src && !failed) {
+  if (resolvedSrc && !failed) {
     return (
       <div className={`relative overflow-hidden bg-[#10101C] ${aspectClass} ${className}`}>
         <img
-          src={src}
+          src={resolvedSrc}
           alt={title}
           referrerPolicy="no-referrer"
           loading="lazy"

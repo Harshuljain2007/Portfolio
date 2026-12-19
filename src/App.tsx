@@ -35,7 +35,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <AuthProvider>
           <PortfolioProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <ScrollToTop />
               <Routes>
                 {/* Public Portfolio Routes */}

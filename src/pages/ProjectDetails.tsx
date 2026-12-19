@@ -5,7 +5,7 @@ import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
 import { ProjectArtwork } from '@/src/components/common/ProjectArtwork';
 import { getPublishedProjectBySlug } from '@/src/lib/firestore';
-import { formatTimestamp, safeExternalHref } from '@/src/lib/validation';
+import { formatTimestamp, resolveAssetUrl, safeExternalHref } from '@/src/lib/validation';
 import type { Project } from '@/src/types/portfolio';
 
 export function ProjectDetails() {
@@ -253,7 +253,7 @@ export function ProjectDetails() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {project.gallery.map((imgUrl, idx) => {
                 const safeSrc = imgUrl.startsWith('/src/assets/')
-                  ? imgUrl
+                  ? resolveAssetUrl(imgUrl)
                   : safeExternalHref(imgUrl);
                 if (!safeSrc) return null;
                 return (
