@@ -1,40 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #080810;
-  --color-bg-secondary: #10101C;
-  --color-bg-card: #151525;
-  --color-accent-violet: #8B5CF6;
-  --color-accent-blue: #3B82F6;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #A1A1B5;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-bg-primary: #050505;
+  --color-bg-secondary: #0C0B0B;
+  --color-bg-card: #121010;
+  --color-bg-elevated: #181515;
+  --color-accent-crimson: #FF4D2D;
+  --color-accent-crimson-hover: #FF6447;
+  --color-accent-deep: #991B1B;
+  --color-accent-peach: #F2B49A;
+  --color-text-primary: #F5F3EF;
+  --color-text-secondary: #9B9590;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    background-color: #080810;
-    color: #FFFFFF;
+    background-color: #050505;
+    color: #F5F3EF;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     color-scheme: dark;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   body {
-    background-color: #080810;
-    color: #FFFFFF;
+    background-color: #050505;
+    color: #F5F3EF;
     overflow-x: hidden;
-    letter-spacing: 0.005em;
+    letter-spacing: -0.005em;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
 
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
   :focus-visible {
-    outline: 2px solid #8B5CF6;
+    outline: 2px solid #FF4D2D;
     outline-offset: 2px;
   }
 
@@ -51,26 +70,42 @@
 }
 
 .portfolio-surface {
-  background-color: #151525;
-  border: 1px solid rgba(139, 92, 246, 0.14);
+  background-color: #121010;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .portfolio-surface-subtle {
-  background-color: rgba(16, 16, 28, 0.72);
-  border: 1px solid rgba(161, 161, 181, 0.12);
+  background-color: rgba(14, 12, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .portfolio-glass {
-  background-color: rgba(16, 16, 28, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(8, 7, 7, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .portfolio-grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.crimson-glow-orb {
+  background: radial-gradient(
+    circle,
+    rgba(220, 38, 38, 0.24) 0%,
+    rgba(255, 77, 45, 0.09) 38%,
+    transparent 70%
+  );
+}
+
+.crimson-duotone-overlay {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 77, 45, 0.28) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(185, 28, 28, 0.34) 0%, rgba(12, 8, 8, 0.72) 100%);
+  mix-blend-mode: screen;
 }
 
 .tabular-nums {
@@ -79,4 +114,51 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 18s linear infinite;
+  will-change: transform;
 }

@@ -135,7 +135,7 @@ export function AdminDashboard() {
       action={
         <Link
           to="/admin/projects"
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors whitespace-nowrap"
         >
           <FolderPlus className="w-4 h-4" />
           <span>Manage Projects</span>
@@ -172,10 +172,10 @@ export function AdminDashboard() {
             <section className="lg:col-span-7 portfolio-surface rounded-2xl p-6 space-y-4">
               <div className="space-y-1">
                 <h2 className="font-display text-lg font-semibold text-white flex items-center gap-2">
-                  <Database className="w-4 h-4 text-[#C4B5FD]" />
+                  <Database className="w-4 h-4 text-[#F2B49A]" />
                   <span>Workspace Setup</span>
                 </h2>
-                <p className="text-sm text-[#A1A1B5] leading-relaxed">
+                <p className="text-sm text-[#9B9590] leading-relaxed">
                   Seed your 6 real portfolio project titles as editable drafts (Rise-LLM, JARVIS AI,
                   TaskFlow, CampusOS, Smart Attendance &amp; Parent Alert System, and Billionaire
                   Empire) without inventing URLs or metrics. Existing records are never overwritten.
@@ -186,7 +186,7 @@ export function AdminDashboard() {
                   type="button"
                   disabled={seeding}
                   onClick={() => void handleSeedDrafts()}
-                  className="px-4 py-2 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {seeding ? 'Working...' : 'Initialize 6 Draft Projects'}
                 </button>
@@ -194,7 +194,7 @@ export function AdminDashboard() {
                   type="button"
                   disabled={seeding}
                   onClick={() => void handleSeedSkills()}
-                  className="px-4 py-2 text-sm font-medium rounded-lg border border-white/15 text-white hover:border-[#8B5CF6]/50 transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2 text-sm font-medium rounded-lg border border-white/15 text-white hover:border-[#FF4D2D]/50 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   Add Starter Skills
                 </button>
@@ -205,20 +205,20 @@ export function AdminDashboard() {
               <h2 className="font-display text-lg font-semibold text-white">
                 Authorized Admin UID
               </h2>
-              <p className="text-xs text-[#A1A1B5] leading-relaxed">
+              <p className="text-xs text-[#9B9590] leading-relaxed">
                 Copy your Firebase UID to register it directly inside{' '}
-                <code className="font-mono text-[#D4D4E4]">/admins/{'{uid}'}</code> in Firebase
+                <code className="font-mono text-[#D7D2CC]">/admins/{'{uid}'}</code> in Firebase
                 Console for strict UID-only enforcement.
               </p>
-              <div className="flex items-center gap-2 bg-[#0C0C16] border border-white/10 rounded-lg px-3 py-2">
-                <code className="font-mono text-xs text-[#D4D4E4] truncate flex-1">
+              <div className="flex items-center gap-2 bg-[#080707] border border-white/10 rounded-lg px-3 py-2">
+                <code className="font-mono text-xs text-[#D7D2CC] truncate flex-1">
                   {user?.uid || 'Unavailable'}
                 </code>
                 <button
                   type="button"
                   onClick={() => void handleCopyUid()}
                   aria-label="Copy Firebase UID"
-                  className="p-1.5 text-[#A1A1B5] hover:text-white transition-colors cursor-pointer shrink-0"
+                  className="p-1.5 text-[#9B9590] hover:text-white transition-colors cursor-pointer shrink-0"
                 >
                   {copiedUid ? (
                     <Check className="w-4 h-4 text-emerald-400" />
@@ -236,7 +236,7 @@ export function AdminDashboard() {
               <h2 className="font-display text-xl font-semibold text-white">
                 Recent Contact Inquiries
               </h2>
-              <span className="text-xs text-[#A1A1B5] tabular-nums">
+              <span className="text-xs text-[#9B9590] tabular-nums">
                 {messages.length} stored
               </span>
             </div>
@@ -253,7 +253,7 @@ export function AdminDashboard() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-0.5 min-w-0">
                         <h3 className="text-sm font-semibold text-white">{msg.subject}</h3>
-                        <p className="text-xs text-[#A1A1B5]">
+                        <p className="text-xs text-[#9B9590]">
                           {msg.senderName} · {msg.senderEmail}
                           {formatTimestamp(msg.createdAt)
                             ? ` · ${formatTimestamp(msg.createdAt)}`
@@ -264,12 +264,12 @@ export function AdminDashboard() {
                         type="button"
                         onClick={() => setMessageToDelete(msg)}
                         aria-label={`Delete message ${msg.subject}`}
-                        className="p-2 rounded-lg text-[#A1A1B5] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                        className="p-2 rounded-lg text-[#9B9590] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
-                    <p className="text-sm text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+                    <p className="text-sm text-[#D7D2CC] leading-relaxed whitespace-pre-line">
                       {msg.message}
                     </p>
                   </div>
@@ -296,7 +296,7 @@ export function AdminDashboard() {
 function MetricCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="portfolio-surface rounded-xl p-5 space-y-1.5">
-      <p className="text-xs text-[#A1A1B5]">{label}</p>
+      <p className="text-xs text-[#9B9590]">{label}</p>
       <p className="font-display text-3xl font-semibold text-white tabular-nums">{value}</p>
     </div>
   );

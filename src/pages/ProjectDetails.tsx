@@ -55,7 +55,7 @@ export function ProjectDetails() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16">
         <LoadingState label="Loading project details..." />
       </div>
     );
@@ -63,10 +63,10 @@ export function ProjectDetails() {
 
   if (error || !project) {
     return (
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 py-20 space-y-6">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-20 space-y-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#A1A1B5] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#9B9590] hover:text-[#F5F3EF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Projects</span>
@@ -80,7 +80,7 @@ export function ProjectDetails() {
           action={
             <Link
               to="/projects"
-              className="px-5 py-2.5 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors"
+              className="px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
             >
               Browse Published Projects
             </Link>
@@ -95,25 +95,25 @@ export function ProjectDetails() {
   const updatedLabel = formatTimestamp(project.updatedAt);
 
   return (
-    <article className="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-14">
+    <article className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-14">
       <div className="space-y-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#A1A1B5] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#9B9590] hover:text-[#F5F3EF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Projects</span>
         </Link>
 
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A1A1B5]">
-            <span>{project.category}</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#9B9590]">
+            <span className="text-[#F2B49A]">{project.category}</span>
             <span aria-hidden="true">·</span>
             <span>{project.status}</span>
             {project.featured && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#C4B5FD]">Featured</span>
+                <span className="text-[#FF4D2D]">Featured</span>
               </>
             )}
             {updatedLabel && (
@@ -124,11 +124,11 @@ export function ProjectDetails() {
             )}
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white text-balance">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF] text-balance">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed max-w-[65ch]">
+          <p className="text-base sm:text-lg text-[#9B9590] leading-relaxed max-w-[65ch]">
             {project.shortDescription}
           </p>
         </div>
@@ -140,7 +140,7 @@ export function ProjectDetails() {
                 href={demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demonstration</span>
@@ -151,7 +151,7 @@ export function ProjectDetails() {
                 href={githubHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg border border-white/15 bg-white/[0.03] text-white hover:border-[#8B5CF6]/40 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub Repository</span>
@@ -162,21 +162,21 @@ export function ProjectDetails() {
       </div>
 
       {/* Hero Artwork */}
-      <div className="rounded-2xl overflow-hidden portfolio-surface">
+      <div className="group rounded-3xl overflow-hidden portfolio-surface">
         <ProjectArtwork
           src={project.thumbnail}
           title={project.title}
           category={project.category}
           slug={project.slug}
           aspectClass="aspect-[16/9]"
+          duotone={false}
         />
       </div>
 
-      {/* Conditional Content Sections — hide unavailable fields instead of inventing them */}
       <div className="space-y-12">
         {project.fullDescription && (
           <DetailSection title="Project Overview">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.fullDescription}
             </p>
           </DetailSection>
@@ -184,7 +184,7 @@ export function ProjectDetails() {
 
         {project.problemStatement && (
           <DetailSection title="Problem Statement">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.problemStatement}
             </p>
           </DetailSection>
@@ -192,7 +192,7 @@ export function ProjectDetails() {
 
         {project.solution && (
           <DetailSection title="Solution">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.solution}
             </p>
           </DetailSection>
@@ -200,7 +200,7 @@ export function ProjectDetails() {
 
         {project.objectives.length > 0 && (
           <DetailSection title="Objectives">
-            <ul className="space-y-2.5 list-disc pl-5 text-base text-[#D4D4E4] leading-relaxed">
+            <ul className="space-y-2.5 list-disc pl-5 text-base text-[#D7D2CC] leading-relaxed">
               {project.objectives.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -210,7 +210,7 @@ export function ProjectDetails() {
 
         {project.features.length > 0 && (
           <DetailSection title="Features">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#D4D4E4]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#D7D2CC]">
               {project.features.map((item, idx) => (
                 <li
                   key={idx}
@@ -225,7 +225,7 @@ export function ProjectDetails() {
 
         {project.architecture && (
           <DetailSection title="Architecture">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.architecture}
             </p>
           </DetailSection>
@@ -233,12 +233,12 @@ export function ProjectDetails() {
 
         {project.technologies.length > 0 && (
           <DetailSection title="Technology Stack">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#D4D4E4]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#D7D2CC]">
               {project.technologies.map((tech, idx) => (
                 <span key={`${tech}-${idx}`} className="inline-flex items-center gap-3">
                   <span>{tech}</span>
                   {idx < project.technologies.length - 1 && (
-                    <span aria-hidden="true" className="text-white/25">
+                    <span aria-hidden="true" className="text-[#FF4D2D]/50">
                       /
                     </span>
                   )}
@@ -261,14 +261,14 @@ export function ProjectDetails() {
                     key={idx}
                     type="button"
                     onClick={() => setLightboxImage(safeSrc)}
-                    className="group relative rounded-xl overflow-hidden portfolio-surface aspect-[4/3] cursor-pointer text-left"
+                    className="group relative rounded-2xl overflow-hidden portfolio-surface aspect-[4/3] cursor-pointer text-left"
                   >
                     <img
                       src={safeSrc}
                       alt={`${project.title} screenshot ${idx + 1}`}
                       referrerPolicy="no-referrer"
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </button>
                 );
@@ -279,7 +279,7 @@ export function ProjectDetails() {
 
         {project.challenges && (
           <DetailSection title="Challenges">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.challenges}
             </p>
           </DetailSection>
@@ -287,17 +287,16 @@ export function ProjectDetails() {
 
         {project.futureImprovements && (
           <DetailSection title="Future Improvements">
-            <p className="text-base text-[#D4D4E4] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
               {project.futureImprovements}
             </p>
           </DetailSection>
         )}
       </div>
 
-      {/* Lightbox Modal */}
       {lightboxImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxImage(null)}
@@ -306,7 +305,7 @@ export function ProjectDetails() {
             type="button"
             onClick={() => setLightboxImage(null)}
             aria-label="Close image preview"
-            className="absolute top-5 right-5 w-10 h-10 rounded-lg bg-white/10 text-white hover:bg-white/20 flex items-center justify-center cursor-pointer"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] transition-colors flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -332,7 +331,7 @@ function DetailSection({
 }) {
   return (
     <section className="pt-8 border-t border-white/[0.08] space-y-4">
-      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
+      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F5F3EF]">
         {title}
       </h2>
       {children}

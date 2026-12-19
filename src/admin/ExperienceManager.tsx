@@ -178,7 +178,7 @@ export function ExperienceManager() {
             className={fieldClass}
           >
             {EXPERIENCE_TYPES.map((t) => (
-              <option key={t} value={t} className="bg-[#0B0B14]">
+              <option key={t} value={t} className="bg-[#0A0909]">
                 {t}
               </option>
             ))}
@@ -220,7 +220,7 @@ export function ExperienceManager() {
               type="checkbox"
               checked={current}
               onChange={(e) => setCurrent(e.target.checked)}
-              className="w-4 h-4 accent-[#8B5CF6]"
+              className="w-4 h-4 accent-[#FF4D2D]"
             />
             <span>Currently active / ongoing</span>
           </label>
@@ -244,7 +244,7 @@ export function ExperienceManager() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
             <span>{saving ? 'Saving...' : editingId ? 'Save Changes' : 'Add Entry'}</span>
@@ -253,7 +253,7 @@ export function ExperienceManager() {
             <button
               type="button"
               onClick={resetForm}
-              className="px-4 py-2 text-sm font-medium rounded-lg border border-white/10 text-[#A1A1B5] hover:text-white cursor-pointer"
+              className="px-4 py-2 text-sm font-medium rounded-lg border border-white/10 text-[#9B9590] hover:text-white cursor-pointer"
             >
               Cancel Edit
             </button>
@@ -273,19 +273,19 @@ export function ExperienceManager() {
           {entries.map((entry) => (
             <div key={entry.id} className="p-5 flex items-start justify-between gap-4">
               <div className="space-y-1 min-w-0">
-                <p className="text-xs text-[#A1A1B5]">
+                <p className="text-xs text-[#9B9590]">
                   {entry.entryType} · {entry.startDate}
                   {entry.current ? ' — Present' : entry.endDate ? ` — ${entry.endDate}` : ''}
                 </p>
                 <h3 className="text-base font-semibold text-white">{entry.title}</h3>
-                <p className="text-sm text-[#A1A1B5]">{entry.organization}</p>
+                <p className="text-sm text-[#9B9590]">{entry.organization}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleEdit(entry)}
                   aria-label={`Edit ${entry.title}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#A1A1B5] hover:text-white cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-white cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -293,7 +293,7 @@ export function ExperienceManager() {
                   type="button"
                   onClick={() => setDeleteTarget(entry)}
                   aria-label={`Delete ${entry.title}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#A1A1B5] hover:text-rose-400 cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-rose-400 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -317,4 +317,4 @@ export function ExperienceManager() {
 }
 
 const fieldClass =
-  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white placeholder:text-[#A1A1B5]/60 focus:border-[#8B5CF6] focus:outline-none';
+  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none';

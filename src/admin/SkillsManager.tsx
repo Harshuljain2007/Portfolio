@@ -132,15 +132,15 @@ export function SkillsManager() {
             placeholder="Skill name (e.g. Python)"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="sm:col-span-2 px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white placeholder:text-[#A1A1B5]/60 focus:border-[#8B5CF6] focus:outline-none"
+            className="sm:col-span-2 px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as SkillCategory)}
-            className="px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white focus:border-[#8B5CF6] focus:outline-none"
+            className="px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white focus:border-[#FF4D2D] focus:outline-none"
           >
             {SKILL_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat} className="bg-[#0B0B14]">
+              <option key={cat} value={cat} className="bg-[#0A0909]">
                 {cat}
               </option>
             ))}
@@ -150,7 +150,7 @@ export function SkillsManager() {
             placeholder="Order"
             value={displayOrder}
             onChange={(e) => setDisplayOrder(e.target.value)}
-            className="px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white tabular-nums focus:border-[#8B5CF6] focus:outline-none"
+            className="px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white tabular-nums focus:border-[#FF4D2D] focus:outline-none"
           />
         </div>
         <input
@@ -158,13 +158,13 @@ export function SkillsManager() {
           placeholder="Optional concise note (e.g. Applied NLP and data workflows)"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white placeholder:text-[#A1A1B5]/60 focus:border-[#8B5CF6] focus:outline-none"
+          className="w-full px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none"
         />
         <div className="flex items-center gap-3">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
             <span>{saving ? 'Saving...' : editingId ? 'Save Changes' : 'Add Skill'}</span>
@@ -173,7 +173,7 @@ export function SkillsManager() {
             <button
               type="button"
               onClick={resetForm}
-              className="px-4 py-2 text-sm font-medium rounded-lg border border-white/10 text-[#A1A1B5] hover:text-white cursor-pointer"
+              className="px-4 py-2 text-sm font-medium rounded-lg border border-white/10 text-[#9B9590] hover:text-white cursor-pointer"
             >
               Cancel Edit
             </button>
@@ -198,13 +198,13 @@ export function SkillsManager() {
               <div className="space-y-0.5 min-w-0">
                 <p className="text-sm font-medium text-white">
                   {skill.name}
-                  <span className="text-[#A1A1B5] font-normal">
+                  <span className="text-[#9B9590] font-normal">
                     {' '}
                     · {skill.category} · Order {skill.displayOrder}
                   </span>
                 </p>
                 {skill.notes && (
-                  <p className="text-xs text-[#A1A1B5] truncate">{skill.notes}</p>
+                  <p className="text-xs text-[#9B9590] truncate">{skill.notes}</p>
                 )}
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -212,7 +212,7 @@ export function SkillsManager() {
                   type="button"
                   onClick={() => handleEdit(skill)}
                   aria-label={`Edit ${skill.name}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#A1A1B5] hover:text-white cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-white cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -220,7 +220,7 @@ export function SkillsManager() {
                   type="button"
                   onClick={() => setDeleteTarget(skill)}
                   aria-label={`Delete ${skill.name}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#A1A1B5] hover:text-rose-400 cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-rose-400 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

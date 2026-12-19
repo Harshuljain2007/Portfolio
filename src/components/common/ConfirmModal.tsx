@@ -38,24 +38,24 @@ export function ConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
     >
       <div className="w-full max-w-md portfolio-surface rounded-2xl p-6 space-y-5 shadow-2xl">
         <div className="space-y-2">
-          <h2 id="confirm-modal-title" className="text-lg font-semibold text-white">
+          <h2 id="confirm-modal-title" className="text-lg font-semibold text-[#F5F3EF]">
             {title}
           </h2>
-          <p className="text-sm text-[#A1A1B5] leading-relaxed">{description}</p>
+          <p className="text-sm text-[#9B9590] leading-relaxed">{description}</p>
         </div>
         <div className="flex items-center justify-end gap-3">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium rounded-lg text-[#A1A1B5] hover:text-white border border-white/10 hover:border-white/20 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 text-sm font-medium rounded-full text-[#9B9590] hover:text-[#F5F3EF] border border-white/10 hover:border-white/25 transition-colors cursor-pointer disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -63,10 +63,10 @@ export function ConfirmModal({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`px-4 py-2 text-sm font-medium rounded-lg text-white transition-colors cursor-pointer disabled:opacity-50 ${
+            className={`px-5 py-2 text-sm font-medium rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
               destructive
-                ? 'bg-rose-600 hover:bg-rose-500'
-                : 'bg-[#8B5CF6] hover:bg-[#7C3AED]'
+                ? 'bg-rose-600 text-white hover:bg-rose-500'
+                : 'bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447]'
             }`}
           >
             {busy ? 'Working...' : confirmLabel}

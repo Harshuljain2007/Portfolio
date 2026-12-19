@@ -44,12 +44,15 @@ export function Skills() {
   }, [skills, selectedCategory]);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-12">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
       <header className="space-y-4 max-w-2xl">
-        <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-          Skills & Stack
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#F2B49A]">
+          Capabilities Index
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF]">
+          Skills <span className="font-editorial text-[#F2B49A] font-normal">&amp; stack</span>
         </h1>
-        <p className="text-base text-[#A1A1B5] leading-relaxed">
+        <p className="text-base text-[#9B9590] leading-relaxed">
           Languages, frameworks, data tools, and engineering areas organized cleanly by discipline—without
           arbitrary percentage ratings.
         </p>
@@ -58,7 +61,7 @@ export function Skills() {
       <div
         role="tablist"
         aria-label="Filter skills by category"
-        className="flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-4"
+        className="flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-5"
       >
         {(['All', ...SKILL_CATEGORIES] as const).map((category) => {
           const active = selectedCategory === category;
@@ -69,10 +72,10 @@ export function Skills() {
               type="button"
               aria-selected={active}
               onClick={() => setSelectedCategory(category)}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#8B5CF6] text-white'
-                  : 'bg-[#10101C]/80 text-[#A1A1B5] hover:text-white hover:bg-white/[0.06]'
+                  ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
+                  : 'bg-[#0C0B0B] text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] border border-white/[0.06]'
               }`}
             >
               {category}
@@ -87,17 +90,22 @@ export function Skills() {
         <EmptyState title="Skills unavailable" description={error} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {grouped.map(({ category, items }) => (
+          {grouped.map(({ category, items }, idx) => (
             <section
               key={category}
-              className="portfolio-surface rounded-2xl p-6 sm:p-7 space-y-5"
+              className="portfolio-surface rounded-2xl p-7 space-y-5 transition-colors hover:border-[#FF4D2D]/30"
             >
-              <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3">
-                <h2 className="font-display text-xl font-semibold text-white">
-                  {category}
-                </h2>
-                <span className="text-xs text-[#A1A1B5] tabular-nums">
-                  {items.length} {items.length === 1 ? 'entry' : 'entries'}
+              <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3.5">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-[#F2B49A] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="font-display text-xl font-semibold text-[#F5F3EF]">
+                    {category}
+                  </h2>
+                </div>
+                <span className="font-mono text-xs text-[#9B9590] tabular-nums">
+                  {items.length}
                 </span>
               </div>
 
@@ -105,9 +113,9 @@ export function Skills() {
                 <ul className="divide-y divide-white/[0.06]">
                   {items.map((skill) => (
                     <li key={skill.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
-                      <p className="text-sm font-medium text-white">{skill.name}</p>
+                      <p className="text-sm font-medium text-[#F5F3EF]">{skill.name}</p>
                       {skill.notes && (
-                        <p className="text-xs text-[#A1A1B5] leading-relaxed">
+                        <p className="text-xs text-[#9B9590] leading-relaxed">
                           {skill.notes}
                         </p>
                       )}
@@ -115,8 +123,8 @@ export function Skills() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-[#A1A1B5]/75">
-                  No skills added in this category yet. Manage entries from the Admin Dashboard.
+                <p className="text-sm text-[#9B9590]/80">
+                  No skills added in this category yet. Manage entries from Admin → Skills.
                 </p>
               )}
             </section>

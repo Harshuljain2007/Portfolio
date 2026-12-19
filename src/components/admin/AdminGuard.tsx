@@ -10,7 +10,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   if (!authReady || !adminCheckComplete) {
     return (
-      <div className="min-h-screen bg-[#080810] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center">
         <LoadingState label="Verifying administrator session..." />
       </div>
     );
@@ -22,14 +22,14 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#080810] text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center p-6">
         <div className="max-w-md w-full portfolio-surface rounded-2xl p-8 space-y-5 text-center">
           <div className="w-12 h-12 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-6 h-6" />
           </div>
           <div className="space-y-2">
             <h1 className="font-display text-2xl font-semibold text-white">Access Denied</h1>
-            <p className="text-sm text-[#A1A1B5] leading-relaxed">
+            <p className="text-sm text-[#9B9590] leading-relaxed">
               This account ({user.email || 'unknown'}) is not authorized to access the portfolio
               admin dashboard. Firestore security rules independently block unauthorized writes.
             </p>
@@ -38,7 +38,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => void logout()}
-              className="px-5 py-2.5 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors cursor-pointer"
+              className="px-5 py-2.5 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer"
             >
               Sign Out
             </button>

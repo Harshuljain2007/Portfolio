@@ -255,7 +255,7 @@ export function ProfileManager() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : 'Save Profile'}</span>
@@ -267,12 +267,12 @@ export function ProfileManager() {
 }
 
 const inputClass =
-  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#0C0C16] border border-white/10 text-white placeholder:text-[#A1A1B5]/60 focus:border-[#8B5CF6] focus:outline-none transition-colors';
+  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-xs font-medium text-[#D4D4E4]">{label}</span>
+      <span className="text-xs font-medium text-[#D7D2CC]">{label}</span>
       {children}
     </label>
   );
