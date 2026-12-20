@@ -11,6 +11,7 @@ import {
   deleteContactMessage,
   getAllProjectsAdmin,
   getContactMessagesAdmin,
+  getFirestoreErrorMessage,
   getSkills,
   seedInitialPortfolioDrafts,
   seedInitialSkills,
@@ -36,16 +37,42 @@ export function AdminDashboard() {
     setLoading(true);
     setError(null);
     try {
-      const [projList, skillList, msgList] = await Promise.all([
+      const [projRes, skillRes, msgRes] = await Promise.allSettled([
         getAllProjectsAdmin(),
         getSkills(),
         getContactMessagesAdmin(),
       ]);
-      setProjects(projList);
-      setSkills(skillList);
-      setMessages(msgList);
-    } catch {
-      setError('Unable to load dashboard metrics. Verify your Firebase rules and network.');
+
+      const errors: string[] = [];
+
+      if (projRes.status === 'fulfilled') {
+        setProjects(projRes.value);
+      } else {
+        errors.push(getFirestoreErrorMessage(projRes.reason, 'Failed to load projects.'));
+      }
+
+      if (skillRes.status === 'fulfilled') {
+        setSkills(skillRes.value);
+      } else {
+        errors.push(getFirestoreErrorMessage(skillRes.reason, 'Failed to load skills.'));
+      }
+
+      if (msgRes.status === 'fulfilled') {
+        setMessages(msgRes.value);
+      } else {
+        errors.push(getFirestoreErrorMessage(msgRes.reason, 'Failed to load contact messages.'));
+      }
+
+      if (errors.length > 0) {
+        setError(errors[0]);
+      }
+    } catch (err) {
+      setError(
+        getFirestoreErrorMessage(
+          err,
+          'Unable to load dashboard metrics. Verify your Firebase rules and network.'
+        )
+      );
     } finally {
       setLoading(false);
     }
@@ -72,8 +99,13 @@ export function AdminDashboard() {
           }`
         );
       }
-    } catch {
-      setError('Failed to initialize draft projects. Please check your permissions.');
+    } catch (err) {
+      setError(
+        getFirestoreErrorMessage(
+          err,
+          'Failed to initialize draft projects. Please check your permissions.'
+        )
+      );
     } finally {
       setSeeding(false);
     }
@@ -91,8 +123,8 @@ export function AdminDashboard() {
           ? `Added ${added} editable starter skill entries.`
           : 'Skills collection already contains records. No duplicates were added.'
       );
-    } catch {
-      setError('Failed to initialize starter skills.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to initialize starter skills.'));
     } finally {
       setSeeding(false);
     }
@@ -116,8 +148,8 @@ export function AdminDashboard() {
       await deleteContactMessage(messageToDelete.id);
       setMessages((prev) => prev.filter((m) => m.id !== messageToDelete.id));
       setMessageToDelete(null);
-    } catch {
-      setError('Failed to delete message.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to delete message.'));
     } finally {
       setDeletingMessage(false);
     }

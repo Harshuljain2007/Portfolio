@@ -9,6 +9,7 @@ import {
   createProject,
   deleteProject,
   getAllProjectsAdmin,
+  getFirestoreErrorMessage,
   patchProjectFlags,
   updateProject,
 } from '@/src/lib/firestore';
@@ -17,6 +18,7 @@ import {
   parseCommaList,
   parseLineList,
   sanitizeSlug,
+  sanitizeSlugInput,
 } from '@/src/lib/validation';
 import type { Project, ProjectCategory, ProjectInput, ProjectStatus } from '@/src/types/portfolio';
 
@@ -113,8 +115,8 @@ export function ProjectManager() {
     try {
       const data = await getAllProjectsAdmin();
       setProjects(data);
-    } catch {
-      setError('Unable to load projects from Firestore.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Unable to load projects from Firestore.'));
     } finally {
       setLoading(false);
     }
@@ -153,8 +155,8 @@ export function ProjectManager() {
           ? `"${project.title}" is now published publicly.`
           : `"${project.title}" moved back to draft.`
       );
-    } catch {
-      setError('Could not update publish status.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Could not update publish status.'));
     }
   };
 
@@ -168,8 +170,13 @@ export function ProjectManager() {
           item.id === project.id ? { ...item, featured: !project.featured } : item
         )
       );
-    } catch {
-      setError('Could not update featured flag.');
+      setNotice(
+        !project.featured
+          ? `"${project.title}" marked as featured.`
+          : `"${project.title}" removed from featured.`
+      );
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Could not update featured flag.'));
     }
   };
 
@@ -237,15 +244,25 @@ export function ProjectManager() {
     try {
       if (editingId) {
         await updateProject(editingId, payload);
-        setNotice(`Updated "${payload.title}".`);
+        setNotice(
+          payload.published
+            ? `Updated "${payload.title}" (published publicly).`
+            : `Saved "${payload.title}" as Draft — click Publish to show it on the public site.`
+        );
       } else {
         await createProject(payload);
-        setNotice(`Created "${payload.title}".`);
+        setNotice(
+          payload.published
+            ? `Created "${payload.title}" (published publicly).`
+            : `Created "${payload.title}" as Draft — click Publish to show it on the public site.`
+        );
       }
       setEditorOpen(false);
       await loadProjects();
-    } catch {
-      setFormError('Failed to save project. Verify field lengths and permissions.');
+    } catch (err) {
+      setFormError(
+        getFirestoreErrorMessage(err, 'Failed to save project. Verify field lengths and permissions.')
+      );
     } finally {
       setSaving(false);
     }
@@ -259,8 +276,8 @@ export function ProjectManager() {
       setProjects((prev) => prev.filter((item) => item.id !== deleteTarget.id));
       setNotice(`Deleted "${deleteTarget.title}".`);
       setDeleteTarget(null);
-    } catch {
-      setError('Failed to delete project.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to delete project.'));
     } finally {
       setDeleting(false);
     }
@@ -443,6 +460,9 @@ export function ProjectManager() {
                     maxLength={120}
                     value={form.slug}
                     onChange={(e) =>
+                      setForm((prev) => ({ ...prev, slug: sanitizeSlugInput(e.target.value) }))
+                    }
+                    onBlur={(e) =>
                       setForm((prev) => ({ ...prev, slug: sanitizeSlug(e.target.value) }))
                     }
                     className={`${inputClass} font-mono`}

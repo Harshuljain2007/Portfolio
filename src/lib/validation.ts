@@ -2,15 +2,19 @@ export const SLUG_REGEX = /^[a-z0-9-]+$/;
 export const ID_REGEX = /^[a-zA-Z0-9_-]+$/;
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function sanitizeSlug(value: string): string {
+export function sanitizeSlugInput(value: string): string {
   return value
     .toLowerCase()
-    .trim()
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
     .slice(0, 120);
+}
+
+export function sanitizeSlug(value: string): string {
+  return sanitizeSlugInput(value)
+    .trim()
+    .replace(/^-|-$/g, '');
 }
 
 export function isValidOptionalUrl(url: string): boolean {

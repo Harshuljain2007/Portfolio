@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { ConfirmModal } from '@/src/components/common/ConfirmModal';
@@ -9,6 +9,7 @@ import {
   createAchievement,
   deleteAchievement,
   getAchievements,
+  getFirestoreErrorMessage,
   updateAchievement,
 } from '@/src/lib/firestore';
 import { isValidOptionalUrl } from '@/src/lib/validation';
@@ -30,14 +31,15 @@ export function AchievementsManager() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Achievement | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const loadItems = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       setItems(await getAchievements());
-    } catch {
-      setError('Unable to load achievements.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Unable to load achievements.'));
     } finally {
       setLoading(false);
     }
@@ -92,8 +94,8 @@ export function AchievementsManager() {
       }
       resetForm();
       await loadItems();
-    } catch {
-      setError('Failed to save achievement.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to save achievement.'));
     } finally {
       setSaving(false);
     }
@@ -108,6 +110,9 @@ export function AchievementsManager() {
     setDescription(item.description);
     setCredentialUrl(item.credentialUrl);
     setDisplayOrder(String(item.displayOrder));
+    setError(null);
+    setNotice(null);
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleDeleteConfirm = async () => {
@@ -116,10 +121,13 @@ export function AchievementsManager() {
     try {
       await deleteAchievement(deleteTarget.id);
       setItems((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      if (editingId === deleteTarget.id) {
+        resetForm();
+      }
       setNotice(`Removed "${deleteTarget.title}".`);
       setDeleteTarget(null);
-    } catch {
-      setError('Failed to delete achievement.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to delete achievement.'));
     } finally {
       setDeleting(false);
     }
@@ -141,7 +149,11 @@ export function AchievementsManager() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="portfolio-surface rounded-2xl p-6 space-y-4">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="portfolio-surface rounded-2xl p-6 space-y-4 scroll-mt-20"
+      >
         <h2 className="font-display text-lg font-semibold text-white">
           {editingId ? 'Edit Achievement' : 'Add Achievement'}
         </h2>

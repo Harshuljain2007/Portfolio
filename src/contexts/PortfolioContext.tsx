@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { DEFAULT_PUBLIC_PROFILE } from '@/src/lib/constants';
-import { getPublicProfile } from '@/src/lib/firestore';
+import { getFirestoreErrorMessage, getPublicProfile } from '@/src/lib/firestore';
 import type { PublicProfile } from '@/src/types/portfolio';
 
 interface PortfolioContextValue {
@@ -35,8 +35,10 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     try {
       const data = await getPublicProfile();
       setProfile(data);
-    } catch {
-      setProfileError('Unable to load latest profile details from the database.');
+    } catch (error) {
+      setProfileError(
+        getFirestoreErrorMessage(error, 'Unable to load latest profile details from the database.')
+      );
     } finally {
       setProfileLoading(false);
     }

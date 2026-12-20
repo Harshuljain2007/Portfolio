@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { ConfirmModal } from '@/src/components/common/ConfirmModal';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
 import { SKILL_CATEGORIES } from '@/src/lib/constants';
-import { createSkill, deleteSkill, getSkills, updateSkill } from '@/src/lib/firestore';
+import {
+  createSkill,
+  deleteSkill,
+  getFirestoreErrorMessage,
+  getSkills,
+  updateSkill,
+} from '@/src/lib/firestore';
 import type { Skill, SkillCategory } from '@/src/types/portfolio';
 
 export function SkillsManager() {
@@ -21,14 +27,15 @@ export function SkillsManager() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Skill | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const loadSkills = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       setSkills(await getSkills());
-    } catch {
-      setError('Unable to load skills.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Unable to load skills.'));
     } finally {
       setLoading(false);
     }
@@ -72,8 +79,8 @@ export function SkillsManager() {
       }
       resetForm();
       await loadSkills();
-    } catch {
-      setError('Failed to save skill.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to save skill.'));
     } finally {
       setSaving(false);
     }
@@ -85,6 +92,9 @@ export function SkillsManager() {
     setCategory(skill.category);
     setNotes(skill.notes);
     setDisplayOrder(String(skill.displayOrder));
+    setError(null);
+    setNotice(null);
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleConfirmDelete = async () => {
@@ -93,10 +103,13 @@ export function SkillsManager() {
     try {
       await deleteSkill(deleteTarget.id);
       setSkills((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      if (editingId === deleteTarget.id) {
+        resetForm();
+      }
       setNotice(`Removed "${deleteTarget.name}".`);
       setDeleteTarget(null);
-    } catch {
-      setError('Failed to delete skill.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to delete skill.'));
     } finally {
       setDeleting(false);
     }
@@ -119,8 +132,9 @@ export function SkillsManager() {
       )}
 
       <form
+        ref={formRef}
         onSubmit={handleSubmit}
-        className="portfolio-surface rounded-2xl p-6 space-y-4"
+        className="portfolio-surface rounded-2xl p-6 space-y-4 scroll-mt-20"
       >
         <h2 className="font-display text-lg font-semibold text-white">
           {editingId ? 'Edit Skill' : 'Add Skill'}

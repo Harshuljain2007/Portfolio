@@ -2,12 +2,12 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Save } from 'lucide-react';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
-import { savePublicProfile } from '@/src/lib/firestore';
+import { getFirestoreErrorMessage, savePublicProfile } from '@/src/lib/firestore';
 import { isValidOptionalEmail, isValidOptionalUrl } from '@/src/lib/validation';
 import type { PublicProfileInput } from '@/src/types/portfolio';
 
 export function ProfileManager() {
-  const { profile, refreshProfile } = usePortfolio();
+  const { profile, profileError, refreshProfile } = usePortfolio();
   const [form, setForm] = useState<PublicProfileInput>({
     fullName: profile.fullName,
     headline: profile.headline,
@@ -25,10 +25,20 @@ export function ProfileManager() {
     resumeUrl: profile.resumeUrl,
   });
   const [saving, setSaving] = useState(false);
+  const [dirty, setDirty] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const updateField = <K extends keyof PublicProfileInput>(
+    key: K,
+    value: PublicProfileInput[K]
+  ) => {
+    setDirty(true);
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
   useEffect(() => {
+    if (dirty) return;
     setForm({
       fullName: profile.fullName,
       headline: profile.headline,
@@ -45,7 +55,7 @@ export function ProfileManager() {
       linkedinUrl: profile.linkedinUrl,
       resumeUrl: profile.resumeUrl,
     });
-  }, [profile]);
+  }, [profile, dirty]);
 
   const handleSave = async (event: FormEvent) => {
     event.preventDefault();
@@ -76,10 +86,11 @@ export function ProfileManager() {
     setSaving(true);
     try {
       await savePublicProfile(form);
+      setDirty(false);
       await refreshProfile();
       setNotice('Public profile updated successfully.');
-    } catch {
-      setError('Failed to save profile changes.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to save profile changes.'));
     } finally {
       setSaving(false);
     }
@@ -90,9 +101,9 @@ export function ProfileManager() {
       title="Profile"
       subtitle="Control the public introduction, social links, contact email, and resume URL shown across your site."
     >
-      {error && (
+      {(error || profileError) && (
         <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-          {error}
+          {error || profileError}
         </div>
       )}
       {notice && (
@@ -108,7 +119,7 @@ export function ProfileManager() {
               required
               maxLength={100}
               value={form.fullName}
-              onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
+              onChange={(e) => updateField('fullName', e.target.value)}
               className={inputClass}
             />
           </Field>
@@ -116,7 +127,7 @@ export function ProfileManager() {
             <input
               maxLength={120}
               value={form.location}
-              onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))}
+              onChange={(e) => updateField('location', e.target.value)}
               placeholder="City, Country"
               className={inputClass}
             />
@@ -128,7 +139,7 @@ export function ProfileManager() {
             required
             maxLength={160}
             value={form.headline}
-            onChange={(e) => setForm((p) => ({ ...p, headline: e.target.value }))}
+            onChange={(e) => updateField('headline', e.target.value)}
             className={inputClass}
           />
         </Field>
@@ -139,7 +150,7 @@ export function ProfileManager() {
             rows={2}
             maxLength={500}
             value={form.shortIntro}
-            onChange={(e) => setForm((p) => ({ ...p, shortIntro: e.target.value }))}
+            onChange={(e) => updateField('shortIntro', e.target.value)}
             className={inputClass}
           />
         </Field>
@@ -149,7 +160,7 @@ export function ProfileManager() {
             rows={4}
             maxLength={3000}
             value={form.aboutIntro}
-            onChange={(e) => setForm((p) => ({ ...p, aboutIntro: e.target.value }))}
+            onChange={(e) => updateField('aboutIntro', e.target.value)}
             className={inputClass}
           />
         </Field>
@@ -160,7 +171,7 @@ export function ProfileManager() {
               rows={3}
               maxLength={1500}
               value={form.educationSummary}
-              onChange={(e) => setForm((p) => ({ ...p, educationSummary: e.target.value }))}
+              onChange={(e) => updateField('educationSummary', e.target.value)}
               className={inputClass}
             />
           </Field>
@@ -169,7 +180,7 @@ export function ProfileManager() {
               rows={3}
               maxLength={1500}
               value={form.aiInterests}
-              onChange={(e) => setForm((p) => ({ ...p, aiInterests: e.target.value }))}
+              onChange={(e) => updateField('aiInterests', e.target.value)}
               className={inputClass}
             />
           </Field>
@@ -180,7 +191,7 @@ export function ProfileManager() {
             rows={3}
             maxLength={2500}
             value={form.technicalJourney}
-            onChange={(e) => setForm((p) => ({ ...p, technicalJourney: e.target.value }))}
+            onChange={(e) => updateField('technicalJourney', e.target.value)}
             className={inputClass}
           />
         </Field>
@@ -191,7 +202,7 @@ export function ProfileManager() {
               rows={3}
               maxLength={1500}
               value={form.currentFocus}
-              onChange={(e) => setForm((p) => ({ ...p, currentFocus: e.target.value }))}
+              onChange={(e) => updateField('currentFocus', e.target.value)}
               className={inputClass}
             />
           </Field>
@@ -200,7 +211,7 @@ export function ProfileManager() {
               rows={3}
               maxLength={1500}
               value={form.careerInterests}
-              onChange={(e) => setForm((p) => ({ ...p, careerInterests: e.target.value }))}
+              onChange={(e) => updateField('careerInterests', e.target.value)}
               className={inputClass}
             />
           </Field>
@@ -216,7 +227,7 @@ export function ProfileManager() {
                 type="email"
                 maxLength={180}
                 value={form.contactEmail}
-                onChange={(e) => setForm((p) => ({ ...p, contactEmail: e.target.value }))}
+                onChange={(e) => updateField('contactEmail', e.target.value)}
                 placeholder="public@domain.com"
                 className={inputClass}
               />
@@ -225,7 +236,7 @@ export function ProfileManager() {
               <input
                 maxLength={500}
                 value={form.resumeUrl}
-                onChange={(e) => setForm((p) => ({ ...p, resumeUrl: e.target.value }))}
+                onChange={(e) => updateField('resumeUrl', e.target.value)}
                 placeholder="https://..."
                 className={inputClass}
               />
@@ -234,7 +245,7 @@ export function ProfileManager() {
               <input
                 maxLength={500}
                 value={form.githubUrl}
-                onChange={(e) => setForm((p) => ({ ...p, githubUrl: e.target.value }))}
+                onChange={(e) => updateField('githubUrl', e.target.value)}
                 placeholder="https://github.com/..."
                 className={inputClass}
               />
@@ -243,7 +254,7 @@ export function ProfileManager() {
               <input
                 maxLength={500}
                 value={form.linkedinUrl}
-                onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))}
+                onChange={(e) => updateField('linkedinUrl', e.target.value)}
                 placeholder="https://linkedin.com/in/..."
                 className={inputClass}
               />

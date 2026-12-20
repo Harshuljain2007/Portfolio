@@ -33,8 +33,12 @@ service cloud.firestore {
     // plus the bootstrapped verified owner account so the initial admin is not locked out.
     function isAdmin() {
       return isVerifiedUser() && (
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email == 'iam.harshuljain@gmail.com'
+        (
+          'email' in request.auth.token &&
+          request.auth.token.email is string &&
+          request.auth.token.email.lower() == 'iam.harshuljain@gmail.com'
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
 

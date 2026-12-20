@@ -32,17 +32,17 @@ export async function checkIsAuthorizedAdmin(user: User | null): Promise<boolean
     return false;
   }
 
-  try {
-    const adminSnap = await getDoc(doc(db, 'admins', user.uid));
-    if (adminSnap.exists()) {
-      return true;
-    }
-  } catch {
-    // Non-admin or offline; fall through to verified owner check
-  }
-
-  return (
+  if (
     typeof user.email === 'string' &&
     user.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL.toLowerCase()
-  );
+  ) {
+    return true;
+  }
+
+  try {
+    const adminSnap = await getDoc(doc(db, 'admins', user.uid));
+    return adminSnap.exists();
+  } catch {
+    return false;
+  }
 }

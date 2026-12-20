@@ -62,6 +62,54 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+export function getFirestoreErrorMessage(error: unknown, fallback: string): string {
+  const raw = error instanceof Error ? error.message : String(error ?? '');
+  let detail = raw;
+  let path = '';
+  let operation = '';
+  let email = '';
+  let emailVerified: boolean | null | undefined;
+
+  try {
+    const parsed = JSON.parse(raw) as Partial<FirestoreErrorInfo>;
+    if (parsed && typeof parsed.error === 'string') {
+      detail = parsed.error;
+      path = parsed.path ?? '';
+      operation = parsed.operationType ?? '';
+      email = parsed.authInfo?.email ?? '';
+      emailVerified = parsed.authInfo?.emailVerified;
+    }
+  } catch {
+    // Plain error message
+  }
+
+  const lower = detail.toLowerCase();
+  const context = [operation, path].filter(Boolean).join(' ');
+
+  if (lower.includes('insufficient permissions') || lower.includes('permission-denied')) {
+    const accountNote = email
+      ? ` Signed in as ${email}${emailVerified === false ? ' (email not verified)' : ''}.`
+      : '';
+    return `Permission denied${context ? ` (${context})` : ''}.${accountNote} Ensure you are signed in with the authorized Google account and Firestore rules are deployed.`;
+  }
+
+  if (lower.includes('quota exceeded')) {
+    return 'Firestore daily free-tier quota exceeded. Quota resets at midnight Pacific Time.';
+  }
+
+  if (lower.includes('client is offline') || lower.includes('network')) {
+    return 'Could not reach Firestore (client appears offline). Check your internet connection and Firebase configuration.';
+  }
+
+  if (lower.includes('no document to update') || lower.includes('not-found')) {
+    return `This record no longer exists${context ? ` (${context})` : ''}. Refresh the page and try again.`;
+  }
+
+  return detail && detail !== '[object Object]'
+    ? `${fallback} (${detail})`
+    : fallback;
+}
+
 function getRequireUid(): string {
   const uid = auth.currentUser?.uid;
   if (!uid) {

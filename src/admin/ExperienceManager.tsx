@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { ConfirmModal } from '@/src/components/common/ConfirmModal';
@@ -9,6 +9,7 @@ import {
   createExperience,
   deleteExperience,
   getExperienceEntries,
+  getFirestoreErrorMessage,
   updateExperience,
 } from '@/src/lib/firestore';
 import { parseLineList } from '@/src/lib/validation';
@@ -33,14 +34,15 @@ export function ExperienceManager() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ExperienceEntry | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const loadEntries = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       setEntries(await getExperienceEntries());
-    } catch {
-      setError('Unable to load experience and education entries.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Unable to load experience and education entries.'));
     } finally {
       setLoading(false);
     }
@@ -97,8 +99,8 @@ export function ExperienceManager() {
       }
       resetForm();
       await loadEntries();
-    } catch {
-      setError('Failed to save timeline entry.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to save timeline entry.'));
     } finally {
       setSaving(false);
     }
@@ -116,6 +118,9 @@ export function ExperienceManager() {
     setDescription(entry.description);
     setHighlightsText(entry.highlights.join('\n'));
     setDisplayOrder(String(entry.displayOrder));
+    setError(null);
+    setNotice(null);
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleDeleteConfirm = async () => {
@@ -124,10 +129,13 @@ export function ExperienceManager() {
     try {
       await deleteExperience(deleteTarget.id);
       setEntries((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      if (editingId === deleteTarget.id) {
+        resetForm();
+      }
       setNotice(`Removed "${deleteTarget.title}".`);
       setDeleteTarget(null);
-    } catch {
-      setError('Failed to delete entry.');
+    } catch (err) {
+      setError(getFirestoreErrorMessage(err, 'Failed to delete entry.'));
     } finally {
       setDeleting(false);
     }
@@ -149,7 +157,11 @@ export function ExperienceManager() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="portfolio-surface rounded-2xl p-6 space-y-4">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="portfolio-surface rounded-2xl p-6 space-y-4 scroll-mt-20"
+      >
         <h2 className="font-display text-lg font-semibold text-white">
           {editingId ? 'Edit Entry' : 'Add Entry'}
         </h2>
