@@ -68,6 +68,12 @@ export const PROJECT_IMAGE_URLS: Record<string, string> = {
  */
 export const AUTHORIZED_ADMIN_EMAIL = 'iam.harshuljain@gmail.com';
 
+/**
+ * Default inbox that receives contact form notifications via FormSubmit.
+ * Overridden automatically if a valid public contact email is set in Admin → Profile.
+ */
+export const CONTACT_NOTIFICATION_EMAIL = 'iam.harshuljain@gmail.com';
+
 export const DEFAULT_PUBLIC_PROFILE: PublicProfileInput = {
   fullName: 'Harshul Jain',
   headline: 'Building Intelligence. Creating Impact.',

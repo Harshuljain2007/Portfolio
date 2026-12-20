@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
-import { submitContactMessage } from '@/src/lib/firestore';
+import { sendContactEmailNotification } from '@/src/lib/contactEmail';
+import { getFirestoreErrorMessage, submitContactMessage } from '@/src/lib/firestore';
 import { isValidEmail, safeExternalHref } from '@/src/lib/validation';
 
 export function Contact() {
@@ -10,8 +11,9 @@ export function Contact() {
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const githubHref = safeExternalHref(profile.githubUrl);
@@ -21,7 +23,12 @@ export function Contact() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
-    setSubmitted(false);
+    setSubmittedNotice(null);
+
+    if (honeypot.trim().length > 0) {
+      setSubmittedNotice('Message received. Thank you for reaching out.');
+      return;
+    }
 
     if (senderName.trim().length < 2) {
       setError('Please enter your name (at least 2 characters).');
@@ -40,21 +47,80 @@ export function Contact() {
       return;
     }
 
+    const payload = {
+      senderName: senderName.trim(),
+      senderEmail: senderEmail.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
+
     setSubmitting(true);
     try {
-      await submitContactMessage({
-        senderName,
-        senderEmail,
-        subject,
-        message,
-      });
+      const [dbResult, emailResult] = await Promise.allSettled([
+        submitContactMessage(payload),
+        sendContactEmailNotification(payload, profile.contactEmail),
+      ]);
+
+      const dbSaved = dbResult.status === 'fulfilled';
+      const emailOutcome =
+        emailResult.status === 'fulfilled'
+          ? emailResult.value
+          : {
+              delivered: false,
+              needsActivation: false,
+              errorMessage:
+                emailResult.reason instanceof Error
+                  ? emailResult.reason.message
+                  : 'Email forwarding request failed.',
+            };
+
+      if (!dbSaved && !emailOutcome.delivered && !emailOutcome.needsActivation) {
+        const dbMessage =
+          dbResult.status === 'rejected'
+            ? getFirestoreErrorMessage(
+                dbResult.reason,
+                'Could not submit your message right now. Please try again later.'
+              )
+            : 'Could not submit your message right now. Please try again later.';
+        setError(
+          emailOutcome.errorMessage
+            ? `${dbMessage} Email error: ${emailOutcome.errorMessage}`
+            : dbMessage
+        );
+        return;
+      }
+
+      if (emailOutcome.needsActivation && !dbSaved) {
+        setError(
+          'Email forwarding is waiting for one-time inbox confirmation. Check your Gmail (including Spam) for FormSubmit activation and try again.'
+        );
+        return;
+      }
+
       setSenderName('');
       setSenderEmail('');
       setSubject('');
       setMessage('');
-      setSubmitted(true);
-    } catch {
-      setError('Could not submit your message right now. Please try again later.');
+      setHoneypot('');
+
+      if (emailOutcome.delivered && dbSaved) {
+        setSubmittedNotice(
+          "Message sent! It has been delivered to Harshul's inbox and saved privately."
+        );
+      } else if (emailOutcome.delivered) {
+        setSubmittedNotice("Message sent directly to Harshul's email inbox.");
+      } else if (emailOutcome.needsActivation) {
+        setSubmittedNotice(
+          'Message saved privately. Check Gmail (including Spam/Promotions) to click FormSubmit’s one-time Activate link so emails start arriving.'
+        );
+      } else {
+        setSubmittedNotice(
+          'Message saved privately in the Admin Dashboard.'
+        );
+        if (emailOutcome.errorMessage) {
+          setError(`Email forwarding note: ${emailOutcome.errorMessage}`);
+        }
+      }
     } finally {
       setSubmitting(false);
     }
@@ -156,6 +222,17 @@ export function Contact() {
 
         <section className="lg:col-span-8 portfolio-surface rounded-3xl p-6 sm:p-10">
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            {/* Hidden spam trap field */}
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="block text-sm font-medium text-[#F5F3EF]">
@@ -164,6 +241,7 @@ export function Contact() {
                 <input
                   id="contact-name"
                   type="text"
+                  autoComplete="name"
                   required
                   maxLength={100}
                   value={senderName}
@@ -180,6 +258,7 @@ export function Contact() {
                 <input
                   id="contact-email"
                   type="email"
+                  autoComplete="email"
                   required
                   maxLength={180}
                   value={senderEmail}
@@ -228,13 +307,13 @@ export function Contact() {
               </p>
             )}
 
-            {submitted && (
+            {submittedNotice && (
               <div
                 role="status"
                 className="flex items-center gap-2.5 text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-3"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Message received and saved privately for Harshul to review.</span>
+                <span>{submittedNotice}</span>
               </div>
             )}
 

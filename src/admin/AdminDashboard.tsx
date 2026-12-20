@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, Database, FolderPlus, Trash2 } from 'lucide-react';
+import { Check, Copy, Database, FolderPlus, Mail, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { ConfirmModal } from '@/src/components/common/ConfirmModal';
@@ -7,6 +7,10 @@ import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
+import {
+  resolveNotificationEmail,
+  sendContactEmailNotification,
+} from '@/src/lib/contactEmail';
 import {
   deleteContactMessage,
   getAllProjectsAdmin,
@@ -21,7 +25,8 @@ import type { ContactMessage, Project, Skill } from '@/src/types/portfolio';
 
 export function AdminDashboard() {
   const { user } = useAuth();
-  const { refreshProfile } = usePortfolio();
+  const { profile, refreshProfile } = usePortfolio();
+  const notificationEmail = resolveNotificationEmail(profile.contactEmail);
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
@@ -30,6 +35,11 @@ export function AdminDashboard() {
   const [seeding, setSeeding] = useState(false);
   const [seedNotice, setSeedNotice] = useState<string | null>(null);
   const [copiedUid, setCopiedUid] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
+  const [emailTestStatus, setEmailTestStatus] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
   const [messageToDelete, setMessageToDelete] = useState<ContactMessage | null>(null);
   const [deletingMessage, setDeletingMessage] = useState(false);
 
@@ -138,6 +148,42 @@ export function AdminDashboard() {
       setTimeout(() => setCopiedUid(false), 2000);
     } catch {
       setCopiedUid(false);
+    }
+  };
+
+  const handleTestEmail = async () => {
+    setTestingEmail(true);
+    setEmailTestStatus(null);
+    try {
+      const result = await sendContactEmailNotification(
+        {
+          senderName: profile.fullName || 'Portfolio Test',
+          senderEmail: notificationEmail,
+          subject: 'Portfolio Gmail Test',
+          message:
+            'This is a test message from your Portfolio Admin Dashboard to verify contact form delivery.',
+        },
+        profile.contactEmail
+      );
+
+      if (result.delivered) {
+        setEmailTestStatus({
+          ok: true,
+          message: `Test email sent to ${notificationEmail}! Check your Gmail inbox (and Spam/Promotions).`,
+        });
+      } else if (result.needsActivation) {
+        setEmailTestStatus({
+          ok: false,
+          message: `Activation needed: ${result.errorMessage || `Open ${notificationEmail} (check Spam/Promotions too) and click FormSubmit's Activate button.`}`,
+        });
+      } else {
+        setEmailTestStatus({
+          ok: false,
+          message: result.errorMessage || 'Could not reach FormSubmit to send a test email.',
+        });
+      }
+    } finally {
+      setTestingEmail(false);
     }
   };
 
@@ -264,14 +310,45 @@ export function AdminDashboard() {
 
           {/* Private Contact Messages */}
           <section className="space-y-4">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-display text-xl font-semibold text-white">
-                Recent Contact Inquiries
-              </h2>
-              <span className="text-xs text-[#9B9590] tabular-nums">
-                {messages.length} stored
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-display text-xl font-semibold text-white">
+                  Recent Contact Inquiries
+                </h2>
+                <p className="text-xs text-[#9B9590]">
+                  New inquiries are also forwarded to{' '}
+                  <span className="text-[#D7D2CC] font-mono">{notificationEmail}</span> via
+                  FormSubmit (confirm the one-time activation email sent on the first submission).
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  disabled={testingEmail}
+                  onClick={() => void handleTestEmail()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/60 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>{testingEmail ? 'Sending...' : 'Send Test Email'}</span>
+                </button>
+                <span className="text-xs text-[#9B9590] tabular-nums whitespace-nowrap">
+                  {messages.length} stored
+                </span>
+              </div>
             </div>
+
+            {emailTestStatus && (
+              <div
+                role={emailTestStatus.ok ? 'status' : 'alert'}
+                className={`rounded-xl border px-4 py-3 text-xs leading-relaxed ${
+                  emailTestStatus.ok
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                }`}
+              >
+                {emailTestStatus.message}
+              </div>
+            )}
 
             {messages.length === 0 ? (
               <EmptyState
