@@ -69,13 +69,13 @@ export function Projects() {
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
       <div className="space-y-4 max-w-2xl">
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#F2B49A]">
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#E5E5E5]">
           Selected Archive
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF]">
-          Projects <span className="font-editorial text-[#F2B49A] font-normal">&amp; builds</span>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF]">
+          Projects <span className="font-editorial text-[#E5E5E5] font-normal">&amp; builds</span>
         </h1>
-        <p className="text-base text-[#9B9590] leading-relaxed">
+        <p className="text-base text-[#8A8A8A] leading-relaxed">
           AI systems, data experiments, automation tools, and full-stack software applications. Only
           verified, published case studies appear publicly.
         </p>
@@ -85,21 +85,21 @@ export function Projects() {
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#9B9590] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#8A8A8A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects, categories, or technologies..."
               aria-label="Search projects"
-              className="w-full pl-11 pr-10 py-2.5 text-sm rounded-full bg-[#0C0B0B] border border-white/10 text-[#F5F3EF] placeholder:text-[#9B9590]/70 focus:border-[#FF4D2D] focus:outline-none transition-colors"
+              className="w-full pl-11 pr-10 py-2.5 text-sm rounded-full bg-[#0A0A0A] border border-white/10 text-[#FFFFFF] placeholder:text-[#8A8A8A]/70 focus:border-[#FF5B22] focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9B9590] hover:text-[#F5F3EF] cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8A8A8A] hover:text-[#FFFFFF] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -113,13 +113,13 @@ export function Projects() {
               aria-pressed={featuredOnly}
               className={`px-4 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap cursor-pointer ${
                 featuredOnly
-                  ? 'bg-[#FF4D2D]/20 border-[#FF4D2D]/60 text-[#F5F3EF]'
-                  : 'bg-[#0C0B0B] border-white/10 text-[#9B9590] hover:text-[#F5F3EF] hover:border-white/25'
+                  ? 'bg-[#FF5B22]/20 border-[#FF5B22]/60 text-[#FFFFFF]'
+                  : 'bg-[#0A0A0A] border-white/10 text-[#8A8A8A] hover:text-[#FFFFFF] hover:border-white/25'
               }`}
             >
               Featured only
             </button>
-            <span className="font-mono text-xs text-[#9B9590] tabular-nums whitespace-nowrap">
+            <span className="font-mono text-xs text-[#8A8A8A] tabular-nums whitespace-nowrap">
               {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
             </span>
           </div>
@@ -141,8 +141,8 @@ export function Projects() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
-                    : 'bg-[#0C0B0B] text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] border border-white/[0.06]'
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#0A0A0A] text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.06] border border-white/[0.06]'
                 }`}
               >
                 {category}
@@ -181,7 +181,7 @@ export function Projects() {
             <button
               type="button"
               onClick={clearFilters}
-              className="px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold rounded-full bg-white text-black hover:bg-[#E5E5E5] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>

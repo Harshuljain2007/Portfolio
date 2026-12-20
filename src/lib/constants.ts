@@ -82,7 +82,7 @@ export const DEFAULT_PUBLIC_PROFILE: PublicProfileInput = {
   aboutIntro:
     'I am Harshul Jain, an AI & Data Science student focused on understanding how modern intelligent systems are designed, trained, and turned into practical software products. I enjoy moving between foundational learning and hands-on engineering across language models, automation workflows, and full-stack web applications.',
   educationSummary:
-    'Pursuing studies in Artificial Intelligence & Data Science. Detailed academic milestones can be added and updated anytime through the portfolio admin dashboard.',
+    'Pursuing studies in Artificial Intelligence & Data Science with a focus on machine learning, language models, and practical software engineering.',
   aiInterests:
     'Large language models, applied natural language processing, personal AI assistants, data-driven decision systems, and practical automation.',
   technicalJourney:

@@ -22,7 +22,7 @@ export function RotatingBadge({
     <Link
       to={to}
       aria-label={label}
-      className={`group relative inline-flex items-center justify-center ${dim} rounded-full bg-[#0C0B0B]/85 backdrop-blur-md border border-white/10 hover:border-[#FF4D2D]/60 transition-colors duration-300 shrink-0 ${className}`}
+      className={`group relative inline-flex items-center justify-center ${dim} rounded-full bg-black/90 backdrop-blur-md border border-white/15 hover:border-white/40 transition-colors duration-300 shrink-0 ${className}`}
     >
       <svg
         viewBox="0 0 120 120"
@@ -36,9 +36,9 @@ export function RotatingBadge({
           />
         </defs>
         <text
-          fill="#F5F3EF"
-          fillOpacity="0.82"
-          fontSize="9.5"
+          fill="#FFFFFF"
+          fillOpacity="0.88"
+          fontSize="9.2"
           fontWeight="600"
           letterSpacing="2.4"
         >
@@ -49,7 +49,7 @@ export function RotatingBadge({
       </svg>
 
       <span
-        className={`absolute ${core} rounded-full bg-[#FF4D2D] text-[#050505] flex items-center justify-center shadow-[0_8px_28px_rgba(255,77,45,0.42)] transition-transform duration-300 ease-out group-hover:scale-110`}
+        className={`absolute ${core} rounded-full bg-white text-black group-hover:bg-[#FF5B22] group-hover:text-white flex items-center justify-center shadow-[0_10px_28px_rgba(255,255,255,0.14)] transition-all duration-300 ease-out group-hover:scale-110`}
       >
         <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>

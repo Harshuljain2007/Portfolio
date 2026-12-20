@@ -44,9 +44,9 @@ export function AdminLayout({
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex">
+    <div className="min-h-screen bg-[#000000] text-white flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-white/[0.08] bg-[#0A0909] sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-white/[0.08] bg-[#080808] sticky top-0 h-screen">
         <div className="px-6 h-16 flex items-center border-b border-white/[0.08]">
           <Link to="/admin/dashboard" className="font-display text-lg font-semibold text-white">
             Portfolio Admin
@@ -63,8 +63,8 @@ export function AdminLayout({
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#FF4D2D]/20 text-white'
-                      : 'text-[#9B9590] hover:text-white hover:bg-white/[0.04]'
+                      ? 'bg-[#FF5B22]/20 text-white'
+                      : 'text-[#8A8A8A] hover:text-white hover:bg-white/[0.04]'
                   }`
                 }
               >
@@ -77,14 +77,14 @@ export function AdminLayout({
 
         <div className="p-4 border-t border-white/[0.08] space-y-3">
           {user?.email && (
-            <p className="px-3 text-xs text-[#9B9590] truncate" title={user.email}>
+            <p className="px-3 text-xs text-[#8A8A8A] truncate" title={user.email}>
               {user.email}
             </p>
           )}
           <div className="flex flex-col gap-1">
             <Link
               to="/"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#9B9590] hover:text-white hover:bg-white/[0.04] transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#8A8A8A] hover:text-white hover:bg-white/[0.04] transition-colors"
             >
               <ExternalLink className="w-4 h-4 shrink-0" />
               <span>View Public Site</span>
@@ -92,7 +92,7 @@ export function AdminLayout({
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#9B9590] hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer text-left"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#8A8A8A] hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer text-left"
             >
               <LogOut className="w-4 h-4 shrink-0" />
               <span>Sign Out</span>
@@ -108,7 +108,7 @@ export function AdminLayout({
             className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="relative w-64 max-w-[82vw] bg-[#0A0909] border-r border-white/[0.08] flex flex-col h-full">
+          <aside className="relative w-64 max-w-[82vw] bg-[#080808] border-r border-white/[0.08] flex flex-col h-full">
             <div className="px-5 h-16 flex items-center justify-between border-b border-white/[0.08]">
               <span className="font-display text-base font-semibold text-white">
                 Portfolio Admin
@@ -117,7 +117,7 @@ export function AdminLayout({
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setDrawerOpen(false)}
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#9B9590] hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#8A8A8A] hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -133,8 +133,8 @@ export function AdminLayout({
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#FF4D2D]/20 text-white'
-                          : 'text-[#9B9590] hover:text-white hover:bg-white/[0.04]'
+                          ? 'bg-[#FF5B22]/20 text-white'
+                          : 'text-[#8A8A8A] hover:text-white hover:bg-white/[0.04]'
                       }`
                     }
                   >
@@ -148,7 +148,7 @@ export function AdminLayout({
               <Link
                 to="/"
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#9B9590] hover:text-white"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#8A8A8A] hover:text-white"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>View Public Site</span>
@@ -156,7 +156,7 @@ export function AdminLayout({
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#9B9590] hover:text-rose-300 cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-[#8A8A8A] hover:text-rose-300 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Sign Out</span>
@@ -168,19 +168,19 @@ export function AdminLayout({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between border-b border-white/[0.08] bg-[#0A0909]/95 backdrop-blur-md">
+        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between border-b border-white/[0.08] bg-[#080808]/95 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open admin menu"
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-[#9B9590] hover:text-white cursor-pointer"
+            className="w-10 h-10 rounded-lg flex items-center justify-center text-[#8A8A8A] hover:text-white cursor-pointer"
           >
             <Menu className="w-5 h-5" />
           </button>
           <span className="font-display text-sm font-semibold text-white truncate">
             {title}
           </span>
-          <Link to="/" className="text-xs text-[#F2B49A] whitespace-nowrap">
+          <Link to="/" className="text-xs text-[#E5E5E5] whitespace-nowrap">
             Live Site
           </Link>
         </header>
@@ -191,7 +191,7 @@ export function AdminLayout({
               <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 {title}
               </h1>
-              {subtitle && <p className="text-sm text-[#9B9590]">{subtitle}</p>}
+              {subtitle && <p className="text-sm text-[#8A8A8A]">{subtitle}</p>}
             </div>
             {action && <div className="shrink-0">{action}</div>}
           </div>

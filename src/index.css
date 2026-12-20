@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #050505;
-  --color-bg-secondary: #0C0B0B;
-  --color-bg-card: #121010;
-  --color-bg-elevated: #181515;
-  --color-accent-crimson: #FF4D2D;
-  --color-accent-crimson-hover: #FF6447;
-  --color-accent-deep: #991B1B;
-  --color-accent-peach: #F2B49A;
-  --color-text-primary: #F5F3EF;
-  --color-text-secondary: #9B9590;
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-serif: "Fraunces", Georgia, serif;
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #080808;
+  --color-bg-card: #0F0F0F;
+  --color-bg-elevated: #171717;
+  --color-accent-crimson: #FF5B22;
+  --color-accent-crimson-hover: #FF7240;
+  --color-accent-deep: #262626;
+  --color-accent-peach: #E5E5E5;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #8A8A8A;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    background-color: #050505;
-    color: #F5F3EF;
+    background-color: #000000;
+    color: #FFFFFF;
     font-family: var(--font-sans);
     color-scheme: dark;
   }
@@ -35,25 +35,27 @@
   }
 
   body {
-    background-color: #050505;
-    color: #F5F3EF;
+    background-color: #000000;
+    color: #FFFFFF;
     overflow-x: hidden;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
 
+  /* High-contrast geometric dim-silver word accent matching the monochrome agency aesthetic */
   .font-editorial {
-    font-family: var(--font-serif);
-    font-style: italic;
+    font-family: var(--font-display);
+    font-style: normal;
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    color: #7D7D7D;
   }
 
   :focus-visible {
-    outline: 2px solid #FF4D2D;
+    outline: 2px solid #FF5B22;
     outline-offset: 2px;
   }
 
@@ -70,42 +72,35 @@
 }
 
 .portfolio-surface {
-  background-color: #121010;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0E0E0E;
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .portfolio-surface-subtle {
-  background-color: rgba(14, 12, 12, 0.78);
+  background-color: rgba(14, 14, 14, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .portfolio-glass {
-  background-color: rgba(8, 7, 7, 0.82);
+  background-color: rgba(0, 0, 0, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .portfolio-grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
 .crimson-glow-orb {
   background: radial-gradient(
     circle,
-    rgba(220, 38, 38, 0.24) 0%,
-    rgba(255, 77, 45, 0.09) 38%,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
     transparent 70%
   );
-}
-
-.crimson-duotone-overlay {
-  background:
-    radial-gradient(circle at 50% 45%, rgba(255, 77, 45, 0.28) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(185, 28, 28, 0.34) 0%, rgba(12, 8, 8, 0.72) 100%);
-  mix-blend-mode: screen;
 }
 
 .tabular-nums {
@@ -144,12 +139,12 @@
 }
 
 .animate-marquee {
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-reverse {
-  animation: marquee-scroll-reverse 34s linear infinite;
+  animation: marquee-scroll-reverse 32s linear infinite;
   will-change: transform;
 }
 

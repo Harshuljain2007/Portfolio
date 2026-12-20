@@ -70,7 +70,7 @@ export function ProjectDetails() {
       <div className="max-w-5xl mx-auto px-5 sm:px-8 py-20 space-y-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#9B9590] hover:text-[#F5F3EF] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#8A8A8A] hover:text-[#FFFFFF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Projects</span>
@@ -84,7 +84,7 @@ export function ProjectDetails() {
           action={
             <Link
               to="/projects"
-              className="px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
+              className="px-5 py-2.5 text-sm font-semibold rounded-full bg-white text-black hover:bg-[#E5E5E5] transition-colors"
             >
               Browse Published Projects
             </Link>
@@ -103,21 +103,21 @@ export function ProjectDetails() {
       <div className="space-y-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#9B9590] hover:text-[#F5F3EF] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#8A8A8A] hover:text-[#FFFFFF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Projects</span>
         </Link>
 
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#9B9590]">
-            <span className="text-[#F2B49A]">{project.category}</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#8A8A8A]">
+            <span className="text-[#E5E5E5]">{project.category}</span>
             <span aria-hidden="true">·</span>
             <span>{project.status}</span>
             {project.featured && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#FF4D2D]">Featured</span>
+                <span className="text-[#FF5B22]">Featured</span>
               </>
             )}
             {updatedLabel && (
@@ -128,11 +128,11 @@ export function ProjectDetails() {
             )}
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF] text-balance">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF] text-balance">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#9B9590] leading-relaxed max-w-[65ch]">
+          <p className="text-base sm:text-lg text-[#8A8A8A] leading-relaxed max-w-[65ch]">
             {project.shortDescription}
           </p>
         </div>
@@ -144,7 +144,7 @@ export function ProjectDetails() {
                 href={demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-white text-black hover:bg-[#E5E5E5] transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demonstration</span>
@@ -155,7 +155,7 @@ export function ProjectDetails() {
                 href={githubHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-white/15 bg-white/[0.03] text-[#FFFFFF] hover:border-[#FF5B22]/50 transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub Repository</span>
@@ -176,7 +176,7 @@ export function ProjectDetails() {
       <div className="space-y-12">
         {project.fullDescription && (
           <DetailSection title="Project Overview">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.fullDescription}
             </p>
           </DetailSection>
@@ -184,7 +184,7 @@ export function ProjectDetails() {
 
         {project.problemStatement && (
           <DetailSection title="Problem Statement">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.problemStatement}
             </p>
           </DetailSection>
@@ -192,7 +192,7 @@ export function ProjectDetails() {
 
         {project.solution && (
           <DetailSection title="Solution">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.solution}
             </p>
           </DetailSection>
@@ -200,7 +200,7 @@ export function ProjectDetails() {
 
         {project.objectives.length > 0 && (
           <DetailSection title="Objectives">
-            <ul className="space-y-2.5 list-disc pl-5 text-base text-[#D7D2CC] leading-relaxed">
+            <ul className="space-y-2.5 list-disc pl-5 text-base text-[#D4D4D4] leading-relaxed">
               {project.objectives.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -210,7 +210,7 @@ export function ProjectDetails() {
 
         {project.features.length > 0 && (
           <DetailSection title="Features">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#D7D2CC]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#D4D4D4]">
               {project.features.map((item, idx) => (
                 <li
                   key={idx}
@@ -225,7 +225,7 @@ export function ProjectDetails() {
 
         {project.architecture && (
           <DetailSection title="Architecture">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.architecture}
             </p>
           </DetailSection>
@@ -233,12 +233,12 @@ export function ProjectDetails() {
 
         {project.technologies.length > 0 && (
           <DetailSection title="Technology Stack">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#D7D2CC]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#D4D4D4]">
               {project.technologies.map((tech, idx) => (
                 <span key={`${tech}-${idx}`} className="inline-flex items-center gap-3">
                   <span>{tech}</span>
                   {idx < project.technologies.length - 1 && (
-                    <span aria-hidden="true" className="text-[#FF4D2D]/50">
+                    <span aria-hidden="true" className="text-[#FF5B22]/50">
                       /
                     </span>
                   )}
@@ -279,7 +279,7 @@ export function ProjectDetails() {
 
         {project.challenges && (
           <DetailSection title="Challenges">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.challenges}
             </p>
           </DetailSection>
@@ -287,7 +287,7 @@ export function ProjectDetails() {
 
         {project.futureImprovements && (
           <DetailSection title="Future Improvements">
-            <p className="text-base text-[#D7D2CC] leading-relaxed whitespace-pre-line">
+            <p className="text-base text-[#D4D4D4] leading-relaxed whitespace-pre-line">
               {project.futureImprovements}
             </p>
           </DetailSection>
@@ -305,7 +305,7 @@ export function ProjectDetails() {
             type="button"
             onClick={() => setLightboxImage(null)}
             aria-label="Close image preview"
-            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] transition-colors flex items-center justify-center cursor-pointer"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-[#FFFFFF] hover:bg-[#FF5B22] hover:text-[#000000] transition-colors flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -336,7 +336,7 @@ function DetailSection({
 }) {
   return (
     <section className="pt-8 border-t border-white/[0.08] space-y-4">
-      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#F5F3EF]">
+      <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#FFFFFF]">
         {title}
       </h2>
       {children}

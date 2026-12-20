@@ -291,7 +291,7 @@ export function ProjectManager() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#FF5B22] text-[#000000] font-semibold hover:bg-[#FF7240] transition-colors cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>New Project</span>
@@ -319,7 +319,7 @@ export function ProjectManager() {
             <button
               type="button"
               onClick={openCreate}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] cursor-pointer"
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#FF5B22] text-[#000000] font-semibold hover:bg-[#FF7240] cursor-pointer"
             >
               Add First Project
             </button>
@@ -333,7 +333,7 @@ export function ProjectManager() {
               className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div className="space-y-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9B9590]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8A8A8A]">
                   <span>{project.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{project.status}</span>
@@ -344,14 +344,14 @@ export function ProjectManager() {
                   {project.featured && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#F2B49A]">Featured</span>
+                      <span className="text-[#E5E5E5]">Featured</span>
                     </>
                   )}
                 </div>
                 <h2 className="font-display text-lg font-semibold text-white truncate">
                   {project.title}
                 </h2>
-                <p className="text-sm text-[#9B9590] line-clamp-1">{project.shortDescription}</p>
+                <p className="text-sm text-[#8A8A8A] line-clamp-1">{project.shortDescription}</p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -362,8 +362,8 @@ export function ProjectManager() {
                   aria-label={project.featured ? 'Unfeature project' : 'Mark as featured'}
                   className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                     project.featured
-                      ? 'border-[#FF4D2D]/50 bg-[#FF4D2D]/20 text-[#F5F3EF]'
-                      : 'border-white/10 text-[#9B9590] hover:text-white'
+                      ? 'border-[#FF5B22]/50 bg-[#FF5B22]/20 text-[#FFFFFF]'
+                      : 'border-white/10 text-[#8A8A8A] hover:text-white'
                   }`}
                 >
                   <Star className="w-4 h-4" />
@@ -375,7 +375,7 @@ export function ProjectManager() {
                   className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                     project.published
                       ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20'
-                      : 'border-white/10 text-[#D7D2CC] hover:border-[#FF4D2D]/50'
+                      : 'border-white/10 text-[#D4D4D4] hover:border-[#FF5B22]/50'
                   }`}
                 >
                   {project.published ? (
@@ -395,7 +395,7 @@ export function ProjectManager() {
                   type="button"
                   onClick={() => openEdit(project)}
                   aria-label={`Edit ${project.title}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-white hover:border-white/25 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#8A8A8A] hover:text-white hover:border-white/25 transition-colors cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -404,7 +404,7 @@ export function ProjectManager() {
                   type="button"
                   onClick={() => setDeleteTarget(project)}
                   aria-label={`Delete ${project.title}`}
-                  className="p-2 rounded-lg border border-white/10 text-[#9B9590] hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border border-white/10 text-[#8A8A8A] hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -430,7 +430,7 @@ export function ProjectManager() {
                 type="button"
                 aria-label="Close editor"
                 onClick={() => setEditorOpen(false)}
-                className="p-2 text-[#9B9590] hover:text-white cursor-pointer"
+                className="p-2 text-[#8A8A8A] hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -483,7 +483,7 @@ export function ProjectManager() {
                     className={inputClass}
                   >
                     {PROJECT_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat} className="bg-[#0A0909]">
+                      <option key={cat} value={cat} className="bg-[#080808]">
                         {cat}
                       </option>
                     ))}
@@ -502,7 +502,7 @@ export function ProjectManager() {
                     className={inputClass}
                   >
                     {PROJECT_STATUSES.map((st) => (
-                      <option key={st} value={st} className="bg-[#0A0909]">
+                      <option key={st} value={st} className="bg-[#080808]">
                         {st}
                       </option>
                     ))}
@@ -695,7 +695,7 @@ export function ProjectManager() {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, published: e.target.checked }))
                     }
-                    className="w-4 h-4 accent-[#FF4D2D]"
+                    className="w-4 h-4 accent-[#FF5B22]"
                   />
                   <span>Publish publicly</span>
                 </label>
@@ -707,7 +707,7 @@ export function ProjectManager() {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, featured: e.target.checked }))
                     }
-                    className="w-4 h-4 accent-[#FF4D2D]"
+                    className="w-4 h-4 accent-[#FF5B22]"
                   />
                   <span>Feature on home page</span>
                 </label>
@@ -723,14 +723,14 @@ export function ProjectManager() {
                 <button
                   type="button"
                   onClick={() => setEditorOpen(false)}
-                  className="px-4 py-2 text-sm font-medium rounded-lg text-[#9B9590] hover:text-white border border-white/10 cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium rounded-lg text-[#8A8A8A] hover:text-white border border-white/10 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2 text-sm font-medium rounded-lg bg-[#FF5B22] text-[#000000] font-semibold hover:bg-[#FF7240] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Project'}
                 </button>
@@ -754,12 +754,12 @@ export function ProjectManager() {
 }
 
 const inputClass =
-  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors';
+  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080808] border border-white/10 text-white placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-xs font-medium text-[#D7D2CC]">{label}</span>
+      <span className="text-xs font-medium text-[#D4D4D4]">{label}</span>
       {children}
     </label>
   );

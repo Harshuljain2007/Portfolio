@@ -46,13 +46,13 @@ export function Skills() {
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
       <header className="space-y-4 max-w-2xl">
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#F2B49A]">
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#E5E5E5]">
           Capabilities Index
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF]">
-          Skills <span className="font-editorial text-[#F2B49A] font-normal">&amp; stack</span>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF]">
+          Skills <span className="font-editorial text-[#E5E5E5] font-normal">&amp; stack</span>
         </h1>
-        <p className="text-base text-[#9B9590] leading-relaxed">
+        <p className="text-base text-[#8A8A8A] leading-relaxed">
           Languages, frameworks, data tools, and engineering areas organized cleanly by discipline—without
           arbitrary percentage ratings.
         </p>
@@ -74,8 +74,8 @@ export function Skills() {
               onClick={() => setSelectedCategory(category)}
               className={`px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
-                  : 'bg-[#0C0B0B] text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] border border-white/[0.06]'
+                  ? 'bg-[#FF5B22] text-[#000000] font-semibold'
+                  : 'bg-[#0A0A0A] text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.06] border border-white/[0.06]'
               }`}
             >
               {category}
@@ -93,18 +93,18 @@ export function Skills() {
           {grouped.map(({ category, items }, idx) => (
             <section
               key={category}
-              className="portfolio-surface rounded-2xl p-7 space-y-5 transition-colors hover:border-[#FF4D2D]/30"
+              className="portfolio-surface rounded-2xl p-7 space-y-5 transition-colors hover:border-[#FF5B22]/30"
             >
               <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3.5">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-[#F2B49A] tabular-nums">
+                  <span className="font-mono text-xs text-[#E5E5E5] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-[#F5F3EF]">
+                  <h2 className="font-display text-xl font-semibold text-[#FFFFFF]">
                     {category}
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-[#9B9590] tabular-nums">
+                <span className="font-mono text-xs text-[#8A8A8A] tabular-nums">
                   {items.length}
                 </span>
               </div>
@@ -113,9 +113,9 @@ export function Skills() {
                 <ul className="divide-y divide-white/[0.06]">
                   {items.map((skill) => (
                     <li key={skill.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
-                      <p className="text-sm font-medium text-[#F5F3EF]">{skill.name}</p>
+                      <p className="text-sm font-medium text-[#FFFFFF]">{skill.name}</p>
                       {skill.notes && (
-                        <p className="text-xs text-[#9B9590] leading-relaxed">
+                        <p className="text-xs text-[#8A8A8A] leading-relaxed">
                           {skill.notes}
                         </p>
                       )}
@@ -123,7 +123,7 @@ export function Skills() {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-[#9B9590]/80">
+                <p className="text-sm text-[#8A8A8A]/80">
                   Skills for this category will be published soon.
                 </p>
               )}

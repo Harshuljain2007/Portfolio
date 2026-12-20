@@ -272,14 +272,14 @@ export function GoogleFormsPanel() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1.5">
             <h2 className="font-display text-xl font-semibold text-white flex items-center gap-2">
-              <FileSpreadsheet className="w-5 h-5 text-[#F2B49A]" />
+              <FileSpreadsheet className="w-5 h-5 text-[#E5E5E5]" />
               <span>Google Forms Integration</span>
             </h2>
-            <p className="text-xs text-[#9B9590] leading-relaxed max-w-2xl">
-              Your public Contact page keeps the sleek dark <span className="text-[#D7D2CC]">Quick Message</span> UI
+            <p className="text-xs text-[#8A8A8A] leading-relaxed max-w-2xl">
+              Your public Contact page keeps the sleek dark <span className="text-[#D4D4D4]">Quick Message</span> UI
               and posts submissions directly into Google Forms. Paste a one-time pre-filled link below to map
               Name, Email, Subject, and Message, then turn on{' '}
-              <span className="text-[#D7D2CC]">Get email notifications for new responses</span>{' '}
+              <span className="text-[#D4D4D4]">Get email notifications for new responses</span>{' '}
               inside Google Forms for Gmail alerts.
             </p>
           </div>
@@ -290,7 +290,7 @@ export function GoogleFormsPanel() {
                 href={linkedFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/15 text-[#FFFFFF] hover:border-[#FF5B22]/50 transition-colors whitespace-nowrap"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>Open Form</span>
@@ -300,7 +300,7 @@ export function GoogleFormsPanel() {
               <button
                 type="button"
                 onClick={handleDisconnect}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/10 text-[#9B9590] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/10 text-[#8A8A8A] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Disconnect</span>
@@ -329,7 +329,7 @@ export function GoogleFormsPanel() {
 
         <form
           onSubmit={(e) => void handleSavePrefill(e)}
-          className="rounded-xl border border-white/[0.08] bg-[#080707] p-5 space-y-3"
+          className="rounded-xl border border-white/[0.08] bg-[#080808] p-5 space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium text-white flex items-center gap-2">
@@ -349,7 +349,7 @@ export function GoogleFormsPanel() {
                 href={linkedFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] text-[#F2B49A] hover:text-[#FF4D2D] transition-colors inline-flex items-center gap-1"
+                className="text-[11px] text-[#E5E5E5] hover:text-[#FF5B22] transition-colors inline-flex items-center gap-1"
               >
                 <span>Open Form</span>
                 <ExternalLink className="w-3 h-3" />
@@ -357,13 +357,13 @@ export function GoogleFormsPanel() {
             )}
           </div>
 
-          <p className="text-xs text-[#9B9590] leading-relaxed">
-            1. Open your Google Form editor → click <span className="text-[#D7D2CC]">⋮ → Get pre-filled link</span>.
-            {' '}2. Fill the 4 fields with <span className="font-mono text-[#D7D2CC]">NAME</span>,{' '}
-            <span className="font-mono text-[#D7D2CC]">EMAIL</span>,{' '}
-            <span className="font-mono text-[#D7D2CC]">SUBJECT</span>,{' '}
-            <span className="font-mono text-[#D7D2CC]">MESSAGE</span>.
-            {' '}3. Click <span className="text-[#D7D2CC]">Get link</span>, copy it, and paste below.
+          <p className="text-xs text-[#8A8A8A] leading-relaxed">
+            1. Open your Google Form editor → click <span className="text-[#D4D4D4]">⋮ → Get pre-filled link</span>.
+            {' '}2. Fill the 4 fields with <span className="font-mono text-[#D4D4D4]">NAME</span>,{' '}
+            <span className="font-mono text-[#D4D4D4]">EMAIL</span>,{' '}
+            <span className="font-mono text-[#D4D4D4]">SUBJECT</span>,{' '}
+            <span className="font-mono text-[#D4D4D4]">MESSAGE</span>.
+            {' '}3. Click <span className="text-[#D4D4D4]">Get link</span>, copy it, and paste below.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-2.5">
@@ -373,12 +373,12 @@ export function GoogleFormsPanel() {
               value={prefillInput}
               onChange={(e) => setPrefillInput(e.target.value)}
               placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&entry.111=NAME&..."
-              className="flex-1 min-w-0 px-3.5 py-2 text-xs font-mono rounded-lg bg-[#050505] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors"
+              className="flex-1 min-w-0 px-3.5 py-2 text-xs font-mono rounded-lg bg-[#000000] border border-white/10 text-white placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={savingPrefill}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60 shrink-0 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF5B22] text-[#000000] hover:bg-[#FF7240] transition-colors cursor-pointer disabled:opacity-60 shrink-0 whitespace-nowrap"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{savingPrefill ? 'Saving...' : 'Save Link'}</span>
@@ -399,14 +399,14 @@ export function GoogleFormsPanel() {
         </form>
 
         {!accessToken ? (
-          <div className="rounded-xl border border-white/[0.08] bg-[#080707] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl border border-white/[0.08] bg-[#080808] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-sm font-medium text-white">
                 {activeMapping
                   ? 'Google Form responses synced privately'
                   : 'Connect your Google account'}
               </p>
-              <p className="text-xs text-[#9B9590]">
+              <p className="text-xs text-[#8A8A8A]">
                 {linkedFormId
                   ? 'Sign in with Google to view live form responses or create a new form.'
                   : 'Unlocks creating a Contact Form in Google Forms and reading submitted responses.'}
@@ -430,7 +430,7 @@ export function GoogleFormsPanel() {
                   {formTitle || (linkedFormId ? `Linked Form (${linkedFormId})` : 'No Google Form linked yet')}
                 </p>
                 {linkedFormId && (
-                  <p className="text-[11px] font-mono text-[#9B9590] truncate">
+                  <p className="text-[11px] font-mono text-[#8A8A8A] truncate">
                     Form ID: {linkedFormId}
                   </p>
                 )}
@@ -441,7 +441,7 @@ export function GoogleFormsPanel() {
                     type="button"
                     disabled={loadingResponses}
                     onClick={() => void loadResponses(accessToken, linkedFormId)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-white/15 text-[#FFFFFF] hover:border-[#FF5B22]/50 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${loadingResponses ? 'animate-spin' : ''}`} />
                     <span>{loadingResponses ? 'Refreshing...' : 'Refresh Responses'}</span>
@@ -451,7 +451,7 @@ export function GoogleFormsPanel() {
                   type="button"
                   disabled={creating}
                   onClick={() => setConfirmCreateOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF5B22] text-[#000000] hover:bg-[#FF7240] transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{linkedFormId ? 'Create New Form' : 'Create Contact Form'}</span>
@@ -472,21 +472,21 @@ export function GoogleFormsPanel() {
                 description="Submissions filled out through your public Google Form will appear here automatically."
               />
             ) : (
-              <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#080707] overflow-hidden">
+              <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#080808] overflow-hidden">
                 {responses.map((entry) => (
                   <div key={entry.responseId} className="p-4 space-y-2">
                     {entry.createTime && (
-                      <p className="text-[11px] font-mono text-[#F2B49A]">
+                      <p className="text-[11px] font-mono text-[#E5E5E5]">
                         {formatResponseDate(entry.createTime)}
                       </p>
                     )}
                     <dl className="space-y-1.5 text-sm">
                       {entry.answers.map((ans, idx) => (
                         <div key={`${entry.responseId}-${idx}`} className="space-y-0.5">
-                          <dt className="text-[11px] font-mono uppercase tracking-wider text-[#9B9590]">
+                          <dt className="text-[11px] font-mono uppercase tracking-wider text-[#8A8A8A]">
                             {ans.label}
                           </dt>
-                          <dd className="text-[#F5F3EF] whitespace-pre-line break-words">
+                          <dd className="text-[#FFFFFF] whitespace-pre-line break-words">
                             {ans.value}
                           </dd>
                         </div>

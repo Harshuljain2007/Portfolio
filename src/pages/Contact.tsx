@@ -194,13 +194,13 @@ export function Contact() {
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
       <header className="space-y-4 max-w-2xl">
-        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#F2B49A]">
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#E5E5E5]">
           Get in Touch
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F3EF]">
-          Let&apos;s <span className="font-editorial text-[#F2B49A] font-normal">connect.</span>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF]">
+          Let&apos;s <span className="font-editorial text-[#E5E5E5] font-normal">connect.</span>
         </h1>
-        <p className="text-base text-[#9B9590] leading-relaxed">
+        <p className="text-base text-[#8A8A8A] leading-relaxed">
           Send a note regarding AI projects, collaborations, research discussions, or software engineering opportunities.
         </p>
       </header>
@@ -208,7 +208,7 @@ export function Contact() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <aside className="lg:col-span-4 space-y-6">
           <div className="pt-5 border-t border-white/[0.1] space-y-5">
-            <h2 className="font-display text-lg font-semibold text-[#F5F3EF]">
+            <h2 className="font-display text-lg font-semibold text-[#FFFFFF]">
               Direct Channels
             </h2>
 
@@ -216,20 +216,20 @@ export function Contact() {
               {publicEmail ? (
                 <a
                   href={`mailto:${publicEmail}`}
-                  className="flex items-start gap-3 text-[#D7D2CC] hover:text-[#F5F3EF] transition-colors"
+                  className="flex items-start gap-3 text-[#D4D4D4] hover:text-[#FFFFFF] transition-colors"
                 >
-                  <Mail className="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0" />
+                  <Mail className="w-4 h-4 mt-0.5 text-[#FF5B22] shrink-0" />
                   <div className="space-y-0.5 min-w-0">
-                    <p className="font-medium text-[#F5F3EF]">Email</p>
-                    <p className="text-xs text-[#9B9590] break-all">{publicEmail}</p>
+                    <p className="font-medium text-[#FFFFFF]">Email</p>
+                    <p className="text-xs text-[#8A8A8A] break-all">{publicEmail}</p>
                   </div>
                 </a>
               ) : (
-                <div className="flex items-start gap-3 text-[#9B9590]">
-                  <Mail className="w-4 h-4 mt-0.5 text-[#9B9590]/70 shrink-0" />
+                <div className="flex items-start gap-3 text-[#8A8A8A]">
+                  <Mail className="w-4 h-4 mt-0.5 text-[#8A8A8A]/70 shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">Email</p>
-                    <p className="text-xs text-[#9B9590]">
+                    <p className="font-medium text-[#FFFFFF]">Email</p>
+                    <p className="text-xs text-[#8A8A8A]">
                       Use the Quick Message form to reach out directly.
                     </p>
                   </div>
@@ -241,20 +241,20 @@ export function Contact() {
                   href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-[#D7D2CC] hover:text-[#F5F3EF] transition-colors"
+                  className="flex items-start gap-3 text-[#D4D4D4] hover:text-[#FFFFFF] transition-colors"
                 >
-                  <Github className="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0" />
+                  <Github className="w-4 h-4 mt-0.5 text-[#FF5B22] shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">GitHub</p>
-                    <p className="text-xs text-[#9B9590]">View public repositories</p>
+                    <p className="font-medium text-[#FFFFFF]">GitHub</p>
+                    <p className="text-xs text-[#8A8A8A]">View public repositories</p>
                   </div>
                 </a>
               ) : (
-                <div className="flex items-start gap-3 text-[#9B9590]">
-                  <Github className="w-4 h-4 mt-0.5 text-[#9B9590]/70 shrink-0" />
+                <div className="flex items-start gap-3 text-[#8A8A8A]">
+                  <Github className="w-4 h-4 mt-0.5 text-[#8A8A8A]/70 shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">GitHub</p>
-                    <p className="text-xs text-[#9B9590]">Link not yet published</p>
+                    <p className="font-medium text-[#FFFFFF]">GitHub</p>
+                    <p className="text-xs text-[#8A8A8A]">Link not yet published</p>
                   </div>
                 </div>
               )}
@@ -264,20 +264,20 @@ export function Contact() {
                   href={linkedinHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-[#D7D2CC] hover:text-[#F5F3EF] transition-colors"
+                  className="flex items-start gap-3 text-[#D4D4D4] hover:text-[#FFFFFF] transition-colors"
                 >
-                  <Linkedin className="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0" />
+                  <Linkedin className="w-4 h-4 mt-0.5 text-[#FF5B22] shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">LinkedIn</p>
-                    <p className="text-xs text-[#9B9590]">Connect professionally</p>
+                    <p className="font-medium text-[#FFFFFF]">LinkedIn</p>
+                    <p className="text-xs text-[#8A8A8A]">Connect professionally</p>
                   </div>
                 </a>
               ) : (
-                <div className="flex items-start gap-3 text-[#9B9590]">
-                  <Linkedin className="w-4 h-4 mt-0.5 text-[#9B9590]/70 shrink-0" />
+                <div className="flex items-start gap-3 text-[#8A8A8A]">
+                  <Linkedin className="w-4 h-4 mt-0.5 text-[#8A8A8A]/70 shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">LinkedIn</p>
-                    <p className="text-xs text-[#9B9590]">Link not yet published</p>
+                    <p className="font-medium text-[#FFFFFF]">LinkedIn</p>
+                    <p className="text-xs text-[#8A8A8A]">Link not yet published</p>
                   </div>
                 </div>
               )}
@@ -286,12 +286,12 @@ export function Contact() {
                   href={googleFormHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-[#D7D2CC] hover:text-[#F5F3EF] transition-colors"
+                  className="flex items-start gap-3 text-[#D4D4D4] hover:text-[#FFFFFF] transition-colors"
                 >
-                  <FileSpreadsheet className="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0" />
+                  <FileSpreadsheet className="w-4 h-4 mt-0.5 text-[#FF5B22] shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-[#F5F3EF]">Google Form</p>
-                    <p className="text-xs text-[#9B9590]">Open form in a new tab</p>
+                    <p className="font-medium text-[#FFFFFF]">Google Form</p>
+                    <p className="text-xs text-[#8A8A8A]">Open form in a new tab</p>
                   </div>
                 </a>
               )}
@@ -301,10 +301,10 @@ export function Contact() {
 
         <section className="lg:col-span-8 portfolio-surface rounded-3xl p-6 sm:p-10 space-y-6">
           <div className="space-y-1">
-            <h2 className="font-display text-lg font-semibold text-[#F5F3EF]">
+            <h2 className="font-display text-lg font-semibold text-[#FFFFFF]">
               Quick Message
             </h2>
-            <p className="text-xs text-[#9B9590]">
+            <p className="text-xs text-[#8A8A8A]">
               {googleFormMapping
                 ? 'Responses are delivered straight through Google Forms.'
                 : 'Send a direct message straight to Harshul.'}
@@ -325,7 +325,7 @@ export function Contact() {
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label htmlFor="contact-name" className="block text-sm font-medium text-[#F5F3EF]">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-[#FFFFFF]">
                   Name
                 </label>
                 <input
@@ -337,12 +337,12 @@ export function Contact() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080707] border border-white/10 text-[#F5F3EF] placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors"
+                  className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080808] border border-white/10 text-[#FFFFFF] placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="block text-sm font-medium text-[#F5F3EF]">
+                <label htmlFor="contact-email" className="block text-sm font-medium text-[#FFFFFF]">
                   Email
                 </label>
                 <input
@@ -354,13 +354,13 @@ export function Contact() {
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080707] border border-white/10 text-[#F5F3EF] placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors"
+                  className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080808] border border-white/10 text-[#FFFFFF] placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="contact-subject" className="block text-sm font-medium text-[#F5F3EF]">
+              <label htmlFor="contact-subject" className="block text-sm font-medium text-[#FFFFFF]">
                 Subject
               </label>
               <input
@@ -371,12 +371,12 @@ export function Contact() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="What is this regarding?"
-                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080707] border border-white/10 text-[#F5F3EF] placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors"
+                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080808] border border-white/10 text-[#FFFFFF] placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="contact-message" className="block text-sm font-medium text-[#F5F3EF]">
+              <label htmlFor="contact-message" className="block text-sm font-medium text-[#FFFFFF]">
                 Message
               </label>
               <textarea
@@ -387,7 +387,7 @@ export function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share details about your project, idea, or inquiry..."
-                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080707] border border-white/10 text-[#F5F3EF] placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors resize-y"
+                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[#080808] border border-white/10 text-[#FFFFFF] placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors resize-y"
               />
             </div>
 
@@ -400,7 +400,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#050505] bg-[#FF4D2D] hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-black bg-white hover:bg-[#E5E5E5] transition-colors cursor-pointer disabled:opacity-60"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? 'Sending...' : 'Send Message'}</span>
@@ -434,7 +434,7 @@ export function Contact() {
                 type="button"
                 onClick={() => setSuccessModalOpen(false)}
                 aria-label="Close confirmation popup"
-                className="absolute top-4 right-4 p-1.5 rounded-full text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-1.5 rounded-full text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.06] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -446,11 +446,11 @@ export function Contact() {
               <div className="space-y-2">
                 <h2
                   id="message-sent-title"
-                  className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF]"
+                  className="font-display text-2xl font-bold tracking-tight text-[#FFFFFF]"
                 >
-                  Message <span className="font-editorial text-[#F2B49A] font-normal">Sent.</span>
+                  Message <span className="font-editorial text-[#E5E5E5] font-normal">Sent.</span>
                 </h2>
-                <p className="text-sm text-[#9B9590] leading-relaxed">
+                <p className="text-sm text-[#8A8A8A] leading-relaxed">
                   {successMessage}
                 </p>
               </div>
@@ -458,7 +458,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={() => setSuccessModalOpen(false)}
-                className="w-full inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-[#050505] bg-[#FF4D2D] hover:bg-[#FF6447] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-black bg-white hover:bg-[#E5E5E5] transition-colors cursor-pointer"
               >
                 Done
               </button>

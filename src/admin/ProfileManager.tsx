@@ -353,13 +353,13 @@ export function ProfileManager() {
                 className={`${inputClass} font-mono text-xs`}
               />
             </Field>
-            <p className="text-[11px] text-[#9B9590] leading-relaxed">
-              In Google Forms: open your form → <span className="text-[#D7D2CC]">⋮ → Get pre-filled link</span> →
-              type <span className="font-mono text-[#D7D2CC]">NAME</span>,{' '}
-              <span className="font-mono text-[#D7D2CC]">EMAIL</span>,{' '}
-              <span className="font-mono text-[#D7D2CC]">SUBJECT</span>,{' '}
-              <span className="font-mono text-[#D7D2CC]">MESSAGE</span> → click{' '}
-              <span className="text-[#D7D2CC]">Get link</span> → paste above.
+            <p className="text-[11px] text-[#8A8A8A] leading-relaxed">
+              In Google Forms: open your form → <span className="text-[#D4D4D4]">⋮ → Get pre-filled link</span> →
+              type <span className="font-mono text-[#D4D4D4]">NAME</span>,{' '}
+              <span className="font-mono text-[#D4D4D4]">EMAIL</span>,{' '}
+              <span className="font-mono text-[#D4D4D4]">SUBJECT</span>,{' '}
+              <span className="font-mono text-[#D4D4D4]">MESSAGE</span> → click{' '}
+              <span className="text-[#D4D4D4]">Get link</span> → paste above.
             </p>
             {form.googleFormPrefillUrl.trim() && (() => {
               const mapping = parseGoogleFormPrefillUrl(form.googleFormPrefillUrl);
@@ -400,7 +400,7 @@ export function ProfileManager() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg bg-[#FF4D2D] text-[#050505] font-semibold hover:bg-[#FF6447] transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg bg-[#FF5B22] text-[#000000] font-semibold hover:bg-[#FF7240] transition-colors cursor-pointer disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : 'Save Profile'}</span>
@@ -412,12 +412,12 @@ export function ProfileManager() {
 }
 
 const inputClass =
-  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080707] border border-white/10 text-white placeholder:text-[#9B9590]/60 focus:border-[#FF4D2D] focus:outline-none transition-colors';
+  'w-full px-3.5 py-2 text-sm rounded-lg bg-[#080808] border border-white/10 text-white placeholder:text-[#8A8A8A]/60 focus:border-[#FF5B22] focus:outline-none transition-colors';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-xs font-medium text-[#D7D2CC]">{label}</span>
+      <span className="text-xs font-medium text-[#D4D4D4]">{label}</span>
       {children}
     </label>
   );

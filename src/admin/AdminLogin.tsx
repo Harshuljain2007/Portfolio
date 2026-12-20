@@ -30,14 +30,14 @@ export function AdminLogin() {
 
   if (!authReady || (user && !adminCheckComplete)) {
     return (
-      <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center">
         <LoadingState label="Checking session..." />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center p-5 relative overflow-hidden">
+    <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center p-5 relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -50,7 +50,7 @@ export function AdminLogin() {
       <div className="relative w-full max-w-md space-y-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-[#9B9590] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-[#8A8A8A] hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
@@ -58,13 +58,13 @@ export function AdminLogin() {
 
         <div className="portfolio-surface rounded-2xl p-8 space-y-6">
           <div className="space-y-3">
-            <div className="w-11 h-11 rounded-xl bg-[#FF4D2D]/15 border border-[#FF4D2D]/30 text-[#F2B49A] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#FF5B22]/15 border border-[#FF5B22]/30 text-[#E5E5E5] flex items-center justify-center">
               <Shield className="w-5 h-5" />
             </div>
             <h1 className="font-display text-2xl font-semibold tracking-tight text-white">
               Admin Sign In
             </h1>
-            <p className="text-sm text-[#9B9590] leading-relaxed">
+            <p className="text-sm text-[#8A8A8A] leading-relaxed">
               Sign in with the authorized Google account to manage projects, skills, milestones,
               and public profile details. Public registration is disabled.
             </p>
@@ -99,7 +99,7 @@ export function AdminLogin() {
             type="button"
             disabled={signingIn}
             onClick={() => void handleGoogleLogin()}
-            className="w-full py-3 px-4 rounded-lg text-sm font-medium bg-white text-[#050505] hover:bg-[#E4E4EE] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+            className="w-full py-3 px-4 rounded-lg text-sm font-medium bg-white text-[#000000] hover:bg-[#E4E4EE] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
           >
             <span>{signingIn ? 'Signing in...' : 'Continue with Google'}</span>
           </button>

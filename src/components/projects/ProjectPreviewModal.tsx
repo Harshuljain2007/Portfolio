@@ -126,13 +126,13 @@ export function ProjectPreviewFrame({
   const activeSlide = slides[slideIndex] ?? null;
 
   return (
-    <div className="rounded-3xl overflow-hidden border border-white/15 bg-[#090808] shadow-[0_28px_80px_rgba(0,0,0,0.65)] flex flex-col">
+    <div className="rounded-3xl overflow-hidden border border-white/15 bg-[#060606] shadow-[0_28px_80px_rgba(0,0,0,0.65)] flex flex-col">
       {/* Browser Chrome Header */}
-      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-[#100E0E] border-b border-white/[0.08]">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-[#101010] border-b border-white/[0.08]">
         {/* Window dots */}
         <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF4D2D]/85" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F2B49A]/60" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5B22]/85" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#E5E5E5]/60" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
         </div>
 
@@ -147,8 +147,8 @@ export function ProjectPreviewFrame({
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
                 mode === 'live'
-                  ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
-                  : 'text-[#9B9590] hover:text-[#F5F3EF]'
+                  ? 'bg-[#FF5B22] text-[#000000] font-semibold'
+                  : 'text-[#8A8A8A] hover:text-[#FFFFFF]'
               }`}
             >
               <Globe className="w-3 h-3" />
@@ -159,8 +159,8 @@ export function ProjectPreviewFrame({
               onClick={() => setMode('overview')}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
                 mode === 'overview'
-                  ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
-                  : 'text-[#9B9590] hover:text-[#F5F3EF]'
+                  ? 'bg-[#FF5B22] text-[#000000] font-semibold'
+                  : 'text-[#8A8A8A] hover:text-[#FFFFFF]'
               }`}
             >
               <ImageIcon className="w-3 h-3" />
@@ -170,7 +170,7 @@ export function ProjectPreviewFrame({
         )}
 
         {/* Address Bar */}
-        <div className="flex-1 min-w-[140px] flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070606] border border-white/[0.07] text-[11px] font-mono text-[#9B9590] overflow-hidden">
+        <div className="flex-1 min-w-[140px] flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070606] border border-white/[0.07] text-[11px] font-mono text-[#8A8A8A] overflow-hidden">
           <span className="truncate">{addressLabel}</span>
         </div>
 
@@ -192,8 +192,8 @@ export function ProjectPreviewFrame({
                 onClick={() => setViewport(id)}
                 className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                   viewport === id
-                    ? 'bg-white/15 text-[#F5F3EF]'
-                    : 'text-[#9B9590] hover:text-[#F5F3EF]'
+                    ? 'bg-white/15 text-[#FFFFFF]'
+                    : 'text-[#8A8A8A] hover:text-[#FFFFFF]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export function ProjectPreviewFrame({
               rel="noopener noreferrer"
               aria-label="Open live site in new tab"
               title="Open live site"
-              className="p-1.5 rounded-lg text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] transition-colors"
+              className="p-1.5 rounded-lg text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.06] transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -222,7 +222,7 @@ export function ProjectPreviewFrame({
               onClick={onExpand}
               aria-label="Expand preview window"
               title="Expand preview"
-              className="p-1.5 rounded-lg text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -232,7 +232,7 @@ export function ProjectPreviewFrame({
               type="button"
               onClick={onClose}
               aria-label="Close preview window"
-              className="p-1.5 rounded-lg text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -249,8 +249,8 @@ export function ProjectPreviewFrame({
             }`}
           >
             {!iframeLoaded && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#080707] text-[#9B9590] z-10 pointer-events-none">
-                <Loader2 className="w-5 h-5 animate-spin text-[#FF4D2D]" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#080808] text-[#8A8A8A] z-10 pointer-events-none">
+                <Loader2 className="w-5 h-5 animate-spin text-[#FF5B22]" />
                 <p className="text-xs">Loading live preview...</p>
               </div>
             )}
@@ -266,7 +266,7 @@ export function ProjectPreviewFrame({
               }`}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t border-white/[0.08] bg-[#0B0A0A] text-[11px] text-[#9B9590]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t border-white/[0.08] bg-[#0A0A0A] text-[11px] text-[#8A8A8A]">
             <span>
               Some external sites block embedding. Switch to Preview or open it directly if blank.
             </span>
@@ -274,7 +274,7 @@ export function ProjectPreviewFrame({
               href={demoHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#F2B49A] hover:text-[#FF4D2D] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-[#E5E5E5] hover:text-[#FF5B22] transition-colors whitespace-nowrap"
             >
               <span>Open Live Site</span>
               <ExternalLink className="w-3 h-3" />
@@ -309,7 +309,7 @@ export function ProjectPreviewFrame({
                 type="button"
                 aria-label="Previous preview image"
                 onClick={() => setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length)}
-                className="pointer-events-auto w-9 h-9 rounded-full bg-black/70 border border-white/15 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] hover:border-[#FF4D2D] flex items-center justify-center transition-colors cursor-pointer"
+                className="pointer-events-auto w-9 h-9 rounded-full bg-black/70 border border-white/15 text-[#FFFFFF] hover:bg-[#FF5B22] hover:text-[#000000] hover:border-[#FF5B22] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -317,7 +317,7 @@ export function ProjectPreviewFrame({
                 type="button"
                 aria-label="Next preview image"
                 onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
-                className="pointer-events-auto w-9 h-9 rounded-full bg-black/70 border border-white/15 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] hover:border-[#FF4D2D] flex items-center justify-center transition-colors cursor-pointer"
+                className="pointer-events-auto w-9 h-9 rounded-full bg-black/70 border border-white/15 text-[#FFFFFF] hover:bg-[#FF5B22] hover:text-[#000000] hover:border-[#FF5B22] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -325,8 +325,8 @@ export function ProjectPreviewFrame({
           )}
 
           {slides.length > 1 && (
-            <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/[0.08] bg-[#0B0A0A]">
-              <span className="text-[11px] font-mono text-[#9B9590] tabular-nums">
+            <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/[0.08] bg-[#0A0A0A]">
+              <span className="text-[11px] font-mono text-[#8A8A8A] tabular-nums">
                 {String(slideIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
               <div className="flex items-center gap-1.5">
@@ -337,7 +337,7 @@ export function ProjectPreviewFrame({
                     aria-label={`View screenshot ${idx + 1}`}
                     onClick={() => setSlideIndex(idx)}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === slideIndex ? 'w-5 bg-[#FF4D2D]' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                      idx === slideIndex ? 'w-5 bg-[#FF5B22]' : 'w-1.5 bg-white/25 hover:bg-white/50'
                     }`}
                   />
                 ))}
@@ -376,7 +376,7 @@ export function ProjectPreviewFrame({
                     onClick={() =>
                       setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length)
                     }
-                    className="pointer-events-auto w-9 h-9 rounded-full bg-black/75 border border-white/15 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] hover:border-[#FF4D2D] flex items-center justify-center transition-colors cursor-pointer"
+                    className="pointer-events-auto w-9 h-9 rounded-full bg-black/75 border border-white/15 text-[#FFFFFF] hover:bg-[#FF5B22] hover:text-[#000000] hover:border-[#FF5B22] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -384,7 +384,7 @@ export function ProjectPreviewFrame({
                     type="button"
                     aria-label="Next preview image"
                     onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
-                    className="pointer-events-auto w-9 h-9 rounded-full bg-black/75 border border-white/15 text-[#F5F3EF] hover:bg-[#FF4D2D] hover:text-[#050505] hover:border-[#FF4D2D] flex items-center justify-center transition-colors cursor-pointer"
+                    className="pointer-events-auto w-9 h-9 rounded-full bg-black/75 border border-white/15 text-[#FFFFFF] hover:bg-[#FF5B22] hover:text-[#000000] hover:border-[#FF5B22] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -393,7 +393,7 @@ export function ProjectPreviewFrame({
             </div>
 
             {slides.length > 1 && (
-              <div className="flex items-center gap-2 p-3 overflow-x-auto border-t border-white/[0.06] bg-[#0B0A0A]">
+              <div className="flex items-center gap-2 p-3 overflow-x-auto border-t border-white/[0.06] bg-[#0A0A0A]">
                 {slides.map((src, idx) => (
                   <button
                     key={src}
@@ -401,7 +401,7 @@ export function ProjectPreviewFrame({
                     onClick={() => setSlideIndex(idx)}
                     className={`relative w-16 h-11 rounded-lg overflow-hidden shrink-0 border transition-colors cursor-pointer ${
                       idx === slideIndex
-                        ? 'border-[#FF4D2D]'
+                        ? 'border-[#FF5B22]'
                         : 'border-white/10 opacity-60 hover:opacity-100'
                     }`}
                   >
@@ -420,23 +420,23 @@ export function ProjectPreviewFrame({
           {/* Right Summary & Actions Column */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#9B9590]">
-                <span className="text-[#F2B49A]">{project.category}</span>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[#8A8A8A]">
+                <span className="text-[#E5E5E5]">{project.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>{project.status}</span>
                 {project.featured && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#FF4D2D]">Featured</span>
+                    <span className="text-[#FF5B22]">Featured</span>
                   </>
                 )}
               </div>
 
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F3EF]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFFFF]">
                 {project.title}
               </h2>
 
-              <p className="text-sm text-[#D7D2CC] leading-relaxed">
+              <p className="text-sm text-[#D4D4D4] leading-relaxed">
                 {project.fullDescription
                   ? project.fullDescription.slice(0, 420) +
                     (project.fullDescription.length > 420 ? '…' : '')
@@ -445,10 +445,10 @@ export function ProjectPreviewFrame({
 
               {project.features.length > 0 && (
                 <div className="space-y-2 pt-1">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#9B9590]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A8A8A]">
                     Highlights
                   </p>
-                  <ul className="space-y-1.5 text-xs text-[#D7D2CC] list-disc pl-4">
+                  <ul className="space-y-1.5 text-xs text-[#D4D4D4] list-disc pl-4">
                     {project.features.slice(0, 4).map((feat, idx) => (
                       <li key={idx}>{feat}</li>
                     ))}
@@ -457,7 +457,7 @@ export function ProjectPreviewFrame({
               )}
 
               {project.technologies.length > 0 && (
-                <p className="text-xs text-[#9B9590] border-t border-white/[0.08] pt-3 leading-relaxed">
+                <p className="text-xs text-[#8A8A8A] border-t border-white/[0.08] pt-3 leading-relaxed">
                   {project.technologies.slice(0, 10).join(' · ')}
                 </p>
               )}
@@ -467,7 +467,7 @@ export function ProjectPreviewFrame({
               <Link
                 to={`/projects/${project.slug}`}
                 onClick={onClose}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#FF5B22] text-[#000000] hover:bg-[#FF7240] transition-colors"
               >
                 <span>Open Full Case Study</span>
                 <ArrowRight className="w-4 h-4" />
@@ -480,7 +480,7 @@ export function ProjectPreviewFrame({
                       href={demoHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-[#FFFFFF] hover:border-[#FF5B22]/50 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Live Demo</span>
@@ -491,7 +491,7 @@ export function ProjectPreviewFrame({
                       href={githubHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-[#FFFFFF] hover:border-[#FF5B22]/50 transition-colors"
                     >
                       <Github className="w-3.5 h-3.5" />
                       <span>GitHub</span>
