@@ -97,7 +97,7 @@ export function Home() {
         />
 
         <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center lg:items-start">
             {/* Left Typography Column */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -219,29 +219,25 @@ export function Home() {
               )}
             </motion.div>
 
-            {/* Right Monochrome Architectural Visual Column */}
+            {/* Right Seamless Monochrome Portrait Column */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE_EXPO, delay: 0.1 }}
               className="lg:col-span-5 relative flex justify-center lg:justify-end"
             >
-              <div className="relative w-full max-w-[400px]">
-                <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-white/12 bg-[#0D0D0D] shadow-[0_32px_90px_rgba(0,0,0,0.85)] group">
+              <div className="relative w-full max-w-[440px]">
+                <div className="relative w-full overflow-hidden mix-blend-lighten hero-portrait-blend group">
                   <img
                     src={resolveAssetUrl(HERO_VISUAL_URL)}
-                    alt="Minimalist monochrome architectural sculpture"
+                    alt={`${profile.fullName || 'Harshul Jain'} monochrome portrait`}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover grayscale contrast-[1.15] brightness-90 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-hover:brightness-100"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none"
+                    className="w-full aspect-[3/4] object-cover object-top -mt-[19%] contrast-[1.08] brightness-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
 
                 {/* Overlapping Rotating Monochrome Stamp */}
-                <div className="hidden sm:block absolute -left-10 bottom-10">
+                <div className="hidden sm:block absolute -left-8 bottom-16 z-10">
                   <RotatingBadge to="/projects" label="View Work" size="sm" />
                 </div>
               </div>

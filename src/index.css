@@ -103,6 +103,17 @@
   );
 }
 
+.hero-portrait-blend {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

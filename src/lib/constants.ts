@@ -52,7 +52,7 @@ export const ACHIEVEMENT_CATEGORIES: AchievementCategory[] = [
   'Projects',
 ];
 
-export const HERO_VISUAL_URL = '/src/assets/images/hero_neural_monolith_1797686658138.jpg';
+export const HERO_VISUAL_URL = '/src/assets/images/harshul_hero_portrait_1797767360964.jpg';
 
 export const PROJECT_IMAGE_URLS: Record<string, string> = {
   'rise-llm': '/src/assets/images/project_rise_llm_1797686650750.jpg',
