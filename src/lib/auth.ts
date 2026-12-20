@@ -5,9 +5,8 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
 import { AUTHORIZED_ADMIN_EMAIL } from '@/src/lib/constants';
-import { auth, db, googleProvider } from '@/src/lib/firebase';
+import { auth, googleProvider } from '@/src/lib/firebase';
 import { GOOGLE_FORMS_SCOPES } from '@/src/lib/googleForms';
 
 const googleFormsProvider = new GoogleAuthProvider();
@@ -57,27 +56,20 @@ export function subscribeToAuthState(callback: (user: User | null) => void): () 
 }
 
 /**
- * Verifies admin authorization against:
- * 1) Verified email matching the bootstrapped runtime owner email, OR
- * 2) Explicit UID document presence in /admins/{uid}
- * Database security rules independently enforce the same checks server-side.
+ * Verifies admin authorization strictly against the verified owner Google account.
+ * Firestore security rules independently enforce the exact same restriction server-side.
  */
 export async function checkIsAuthorizedAdmin(user: User | null): Promise<boolean> {
-  if (!user || !user.emailVerified) {
-    return false;
-  }
+  const isGoogleUser = Boolean(
+    user?.providerData?.some((provider) => provider.providerId === 'google.com')
+  );
+  const isOwnerEmail =
+    typeof user?.email === 'string' &&
+    user.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL.toLowerCase();
 
-  if (
-    typeof user.email === 'string' &&
-    user.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL.toLowerCase()
-  ) {
-    return true;
+  const allowed = Boolean(user && user.emailVerified && isGoogleUser && isOwnerEmail);
+  if (!allowed) {
+    cachedFormsAccessToken = null;
   }
-
-  try {
-    const adminSnap = await getDoc(doc(db, 'admins', user.uid));
-    return adminSnap.exists();
-  } catch {
-    return false;
-  }
+  return allowed;
 }

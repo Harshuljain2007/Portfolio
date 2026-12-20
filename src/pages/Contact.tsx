@@ -230,7 +230,7 @@ export function Contact() {
                   <div className="space-y-0.5">
                     <p className="font-medium text-[#F5F3EF]">Email</p>
                     <p className="text-xs text-[#9B9590]">
-                      Public contact email can be configured from Admin → Profile.
+                      Use the Quick Message form to reach out directly.
                     </p>
                   </div>
                 </div>

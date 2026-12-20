@@ -158,7 +158,7 @@ export function Journey() {
       ) : items.length === 0 ? (
         <EmptyState
           title="No milestones published in this view"
-          description="Add verified education, experience, certifications, or hackathon records through the Admin Dashboard to populate this timeline."
+          description="Education, experience, certifications, and milestones will appear here soon."
         />
       ) : (
         <ol className="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">

@@ -209,8 +209,7 @@ export function Home() {
 
               {resumeNotice && !resumeHref && (
                 <p className="text-xs text-[#9B9590] max-w-md">
-                  Resume link has not been published yet. Add a verified URL anytime from the
-                  Profile page in the Admin Dashboard.
+                  Resume link will be published here soon.
                 </p>
               )}
             </motion.div>
@@ -451,14 +450,7 @@ export function Home() {
                           </div>
                         ) : (
                           <p className="text-sm text-[#9B9590]">
-                            No skills listed here yet. Sign in to{' '}
-                            <Link
-                              to="/admin/skills"
-                              className="text-[#F2B49A] underline underline-offset-4 hover:text-[#FF4D2D]"
-                            >
-                              Admin → Skills
-                            </Link>{' '}
-                            to add entries for this category.
+                            Skills for this category will be published soon.
                           </p>
                         )}
                       </motion.div>
@@ -607,24 +599,16 @@ export function Home() {
           </div>
         ) : (
           <EmptyState
-            title="Project case studies are in draft"
-            description="Your initial portfolio projects live safely inside the protected Admin Dashboard. Sign in, edit any project, and check Publish publicly to showcase it here."
+            title="Project case studies coming soon"
+            description="Published projects and live previews will appear here as soon as they are released."
             action={
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  to="/admin/login"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
-                >
-                  <span>Open Admin Workspace</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-white/15 text-[#F5F3EF] hover:border-[#FF4D2D]/50 transition-colors"
-                >
-                  <span>Projects Gallery</span>
-                </Link>
-              </div>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#FF4D2D] text-[#050505] hover:bg-[#FF6447] transition-colors"
+              >
+                <span>Projects Gallery</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             }
           />
         )}

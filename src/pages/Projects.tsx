@@ -171,7 +171,7 @@ export function Projects() {
       ) : projects.length === 0 ? (
         <EmptyState
           title="No published projects yet"
-          description="Project documentation is currently in draft inside the private admin workspace. Once published by the portfolio owner, projects will appear here automatically."
+          description="Published project case studies will appear here as soon as they are released."
         />
       ) : (
         <EmptyState

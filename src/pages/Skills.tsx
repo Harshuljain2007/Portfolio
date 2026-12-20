@@ -124,7 +124,7 @@ export function Skills() {
                 </ul>
               ) : (
                 <p className="text-sm text-[#9B9590]/80">
-                  No skills added in this category yet. Manage entries from Admin → Skills.
+                  Skills for this category will be published soon.
                 </p>
               )}
             </section>

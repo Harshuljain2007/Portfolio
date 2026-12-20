@@ -72,12 +72,6 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                   LinkedIn
                 </a>
               )}
-              <Link
-                to="/admin/login"
-                className="text-[#F2B49A] hover:text-[#FF4D2D] transition-colors whitespace-nowrap"
-              >
-                Admin
-              </Link>
             </div>
           </div>
         </footer>

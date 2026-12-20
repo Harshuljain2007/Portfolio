@@ -282,16 +282,16 @@ export function AdminDashboard() {
 
             <section className="lg:col-span-5 portfolio-surface rounded-2xl p-6 space-y-3">
               <h2 className="font-display text-lg font-semibold text-white">
-                Authorized Admin UID
+                Owner-Only Access
               </h2>
               <p className="text-xs text-[#9B9590] leading-relaxed">
-                Copy your Firebase UID to register it directly inside{' '}
-                <code className="font-mono text-[#D7D2CC]">/admins/{'{uid}'}</code> in Firebase
-                Console for strict UID-only enforcement.
+                Admin access and all database writes are strictly locked to your verified Google
+                account (<span className="text-[#D7D2CC]">iam.harshuljain@gmail.com</span>). No
+                other account can access this panel.
               </p>
               <div className="flex items-center gap-2 bg-[#080707] border border-white/10 rounded-lg px-3 py-2">
                 <code className="font-mono text-xs text-[#D7D2CC] truncate flex-1">
-                  {user?.uid || 'Unavailable'}
+                  {user?.email || user?.uid || 'Unavailable'}
                 </code>
                 <button
                   type="button"

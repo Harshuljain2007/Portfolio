@@ -29,17 +29,15 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    // Verified admin check: supports explicit UID documents in /admins/{uid}
-    // plus the bootstrapped verified owner account so the initial admin is not locked out.
+    // Strictly locked to the single verified Google Sign-In owner account.
     function isAdmin() {
-      return isVerifiedUser() && (
-        (
-          'email' in request.auth.token &&
-          request.auth.token.email is string &&
-          request.auth.token.email.lower() == 'iam.harshuljain@gmail.com'
-        ) ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isVerifiedUser() &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'iam.harshuljain@gmail.com' &&
+        'firebase' in request.auth.token &&
+        'sign_in_provider' in request.auth.token.firebase &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     function isOptionalBoundedString(data, key, maxLen) {
@@ -205,10 +203,9 @@ service cloud.firestore {
 
     // --- Collection Rules ---
 
-    // Authorized Admin UID Registry (managed solely via Firebase Console)
+    // Admin registry fully locked; access is enforced solely for the verified owner email.
     match /admins/{adminId} {
-      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
-      allow list, create, update, delete: if false;
+      allow read, write: if false;
     }
 
     // Projects: Public reads strictly limited to published == true; writes restricted to admin.
