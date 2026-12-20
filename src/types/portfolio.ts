@@ -133,6 +133,8 @@ export interface PublicProfile {
   githubUrl: string;
   linkedinUrl: string;
   resumeUrl: string;
+  googleFormUrl: string;
+  googleFormId: string;
   updatedAt?: Timestamp | null;
   updatedBy: string;
 }

@@ -205,6 +205,8 @@ export async function getPublicProfile(): Promise<PublicProfile> {
       githubUrl: String(data.githubUrl ?? ''),
       linkedinUrl: String(data.linkedinUrl ?? ''),
       resumeUrl: String(data.resumeUrl ?? ''),
+      googleFormUrl: String(data.googleFormUrl ?? ''),
+      googleFormId: String(data.googleFormId ?? ''),
       updatedAt: data.updatedAt ?? null,
       updatedBy: String(data.updatedBy ?? ''),
     };
@@ -608,6 +610,8 @@ export async function savePublicProfile(input: PublicProfileInput): Promise<void
       githubUrl: clampString(input.githubUrl, 500),
       linkedinUrl: clampString(input.linkedinUrl, 500),
       resumeUrl: clampString(input.resumeUrl, 500),
+      googleFormUrl: clampString(input.googleFormUrl, 500),
+      googleFormId: clampString(input.googleFormId, 128),
       updatedAt: serverTimestamp(),
       updatedBy: uid,
     });

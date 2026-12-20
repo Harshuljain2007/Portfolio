@@ -96,6 +96,8 @@ export const DEFAULT_PUBLIC_PROFILE: PublicProfileInput = {
   githubUrl: '',
   linkedinUrl: '',
   resumeUrl: '',
+  googleFormUrl: '',
+  googleFormId: '',
 };
 
 export const COLLECTION_LIMITS = {

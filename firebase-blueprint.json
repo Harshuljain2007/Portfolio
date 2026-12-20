@@ -159,6 +159,8 @@
         "githubUrl": { "type": "string", "maxLength": 500 },
         "linkedinUrl": { "type": "string", "maxLength": 500 },
         "resumeUrl": { "type": "string", "maxLength": 500 },
+        "googleFormUrl": { "type": "string", "maxLength": 500 },
+        "googleFormId": { "type": "string", "maxLength": 128 },
         "updatedAt": { "type": "string", "format": "date-time" },
         "updatedBy": { "type": "string", "maxLength": 128 }
       },

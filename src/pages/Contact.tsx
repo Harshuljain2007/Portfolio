@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { CheckCircle2, ExternalLink, FileSpreadsheet, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { sendContactEmailNotification } from '@/src/lib/contactEmail';
 import { getFirestoreErrorMessage, submitContactMessage } from '@/src/lib/firestore';
+import { isValidGoogleFormUrl, toGoogleFormEmbedUrl } from '@/src/lib/googleForms';
 import { isValidEmail, safeExternalHref } from '@/src/lib/validation';
 
 export function Contact() {
@@ -19,6 +20,12 @@ export function Contact() {
   const githubHref = safeExternalHref(profile.githubUrl);
   const linkedinHref = safeExternalHref(profile.linkedinUrl);
   const publicEmail = isValidEmail(profile.contactEmail) ? profile.contactEmail.trim() : '';
+  const googleFormHref = isValidGoogleFormUrl(profile.googleFormUrl)
+    ? profile.googleFormUrl.trim()
+    : '';
+  const googleFormEmbedUrl = googleFormHref ? toGoogleFormEmbedUrl(googleFormHref) : null;
+  const [mode, setMode] = useState<'google-form' | 'direct'>('google-form');
+  const activeMode = googleFormHref ? mode : 'direct';
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -216,11 +223,102 @@ export function Contact() {
                   </div>
                 </div>
               )}
+              {googleFormHref && (
+                <a
+                  href={googleFormHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-[#D7D2CC] hover:text-[#F5F3EF] transition-colors"
+                >
+                  <FileSpreadsheet className="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0" />
+                  <div className="space-y-0.5">
+                    <p className="font-medium text-[#F5F3EF]">Google Form</p>
+                    <p className="text-xs text-[#9B9590]">Open form in a new tab</p>
+                  </div>
+                </a>
+              )}
             </div>
           </div>
         </aside>
 
-        <section className="lg:col-span-8 portfolio-surface rounded-3xl p-6 sm:p-10">
+        <section className="lg:col-span-8 portfolio-surface rounded-3xl p-6 sm:p-10 space-y-6">
+          {googleFormHref && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div role="tablist" aria-label="Contact options" className="flex items-center gap-2">
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected={activeMode === 'google-form'}
+                  onClick={() => setMode('google-form')}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                    activeMode === 'google-form'
+                      ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
+                      : 'border border-white/10 text-[#9B9590] hover:text-[#F5F3EF]'
+                  }`}
+                >
+                  Google Form
+                </button>
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected={activeMode === 'direct'}
+                  onClick={() => setMode('direct')}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                    activeMode === 'direct'
+                      ? 'bg-[#FF4D2D] text-[#050505] font-semibold'
+                      : 'border border-white/10 text-[#9B9590] hover:text-[#F5F3EF]'
+                  }`}
+                >
+                  Quick Message
+                </button>
+              </div>
+              <a
+                href={googleFormHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-[#F2B49A] hover:text-[#FF4D2D] transition-colors whitespace-nowrap"
+              >
+                <span>Open in new tab</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+
+          {activeMode === 'google-form' && googleFormHref ? (
+            googleFormEmbedUrl ? (
+              <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#F5F3EF]">
+                <iframe
+                  src={googleFormEmbedUrl}
+                  title="Google Contact Form"
+                  className="w-full h-[680px] border-0 block"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+                />
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-white/10 bg-[#080707] p-8 text-center space-y-4">
+                <FileSpreadsheet className="w-8 h-8 text-[#F2B49A] mx-auto" />
+                <div className="space-y-1">
+                  <p className="text-base font-medium text-[#F5F3EF]">
+                    Submit via Google Forms
+                  </p>
+                  <p className="text-sm text-[#9B9590] max-w-md mx-auto">
+                    This short link opens directly in Google Forms so your response is delivered right to Harshul.
+                  </p>
+                </div>
+                <a
+                  href={googleFormHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#050505] bg-[#FF4D2D] hover:bg-[#FF6447] transition-colors"
+                >
+                  <span>Open Google Form</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            )
+          ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* Hidden spam trap field */}
             <input
@@ -326,6 +424,7 @@ export function Contact() {
               <span>{submitting ? 'Sending...' : 'Send Message'}</span>
             </button>
           </form>
+          )}
         </section>
       </div>
     </div>

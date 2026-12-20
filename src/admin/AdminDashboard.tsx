@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Database, FolderPlus, Mail, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
+import { GoogleFormsPanel } from '@/src/components/admin/GoogleFormsPanel';
 import { ConfirmModal } from '@/src/components/common/ConfirmModal';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
@@ -307,6 +308,9 @@ export function AdminDashboard() {
               </div>
             </section>
           </div>
+
+          {/* Google Forms Integration */}
+          <GoogleFormsPanel />
 
           {/* Private Contact Messages */}
           <section className="space-y-4">

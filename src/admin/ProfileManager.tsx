@@ -3,6 +3,10 @@ import { Save } from 'lucide-react';
 import { AdminLayout } from '@/src/components/admin/AdminLayout';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { getFirestoreErrorMessage, savePublicProfile } from '@/src/lib/firestore';
+import {
+  extractGoogleFormId,
+  isValidOptionalGoogleFormUrl,
+} from '@/src/lib/googleForms';
 import { isValidOptionalEmail, isValidOptionalUrl } from '@/src/lib/validation';
 import type { PublicProfileInput } from '@/src/types/portfolio';
 
@@ -23,6 +27,8 @@ export function ProfileManager() {
     githubUrl: profile.githubUrl,
     linkedinUrl: profile.linkedinUrl,
     resumeUrl: profile.resumeUrl,
+    googleFormUrl: profile.googleFormUrl,
+    googleFormId: profile.googleFormId,
   });
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
@@ -54,6 +60,8 @@ export function ProfileManager() {
       githubUrl: profile.githubUrl,
       linkedinUrl: profile.linkedinUrl,
       resumeUrl: profile.resumeUrl,
+      googleFormUrl: profile.googleFormUrl,
+      googleFormId: profile.googleFormId,
     });
   }, [profile, dirty]);
 
@@ -80,6 +88,10 @@ export function ProfileManager() {
     }
     if (!isValidOptionalUrl(form.resumeUrl)) {
       setError('Resume URL must be a valid http(s) URL.');
+      return;
+    }
+    if (!isValidOptionalGoogleFormUrl(form.googleFormUrl)) {
+      setError('Google Form URL must be a valid https://docs.google.com/forms/... or https://forms.gle/... link.');
       return;
     }
 
@@ -257,6 +269,33 @@ export function ProfileManager() {
                 onChange={(e) => updateField('linkedinUrl', e.target.value)}
                 placeholder="https://linkedin.com/in/..."
                 className={inputClass}
+              />
+            </Field>
+            <Field label="Google Form URL (optional)">
+              <input
+                maxLength={500}
+                value={form.googleFormUrl}
+                onChange={(e) => {
+                  const nextUrl = e.target.value;
+                  const detectedId = extractGoogleFormId(nextUrl);
+                  setDirty(true);
+                  setForm((prev) => ({
+                    ...prev,
+                    googleFormUrl: nextUrl,
+                    googleFormId: detectedId || prev.googleFormId,
+                  }));
+                }}
+                placeholder="https://docs.google.com/forms/d/.../viewform"
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Google Form ID (optional, for Admin responses)">
+              <input
+                maxLength={128}
+                value={form.googleFormId}
+                onChange={(e) => updateField('googleFormId', e.target.value.trim())}
+                placeholder="Auto-filled when created or pasted from /edit URL"
+                className={`${inputClass} font-mono`}
               />
             </Field>
           </div>

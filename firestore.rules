@@ -169,7 +169,7 @@ service cloud.firestore {
           'fullName', 'headline', 'shortIntro', 'aboutIntro', 'educationSummary',
           'aiInterests', 'technicalJourney', 'currentFocus', 'careerInterests',
           'location', 'contactEmail', 'githubUrl', 'linkedinUrl', 'resumeUrl',
-          'updatedAt', 'updatedBy'
+          'googleFormUrl', 'googleFormId', 'updatedAt', 'updatedBy'
         ]) &&
         data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100 &&
         data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 160 &&
@@ -185,6 +185,8 @@ service cloud.firestore {
         isOptionalBoundedString(data, 'githubUrl', 500) &&
         isOptionalBoundedString(data, 'linkedinUrl', 500) &&
         isOptionalBoundedString(data, 'resumeUrl', 500) &&
+        isOptionalBoundedString(data, 'googleFormUrl', 500) &&
+        isOptionalBoundedString(data, 'googleFormId', 128) &&
         data.updatedAt is timestamp &&
         data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128;
     }
@@ -317,7 +319,7 @@ service cloud.firestore {
           'fullName', 'headline', 'shortIntro', 'aboutIntro', 'educationSummary',
           'aiInterests', 'technicalJourney', 'currentFocus', 'careerInterests',
           'location', 'contactEmail', 'githubUrl', 'linkedinUrl', 'resumeUrl',
-          'updatedAt', 'updatedBy'
+          'googleFormUrl', 'googleFormId', 'updatedAt', 'updatedBy'
         ]);
       allow delete: if isValidId(profileId) && isAdmin();
     }
