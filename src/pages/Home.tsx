@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Download, Eye, Github, Linkedin, Minus, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { ProjectArtwork } from '@/src/components/common/ProjectArtwork';
 import { RotatingBadge } from '@/src/components/common/RotatingBadge';
 import { ProjectCard } from '@/src/components/projects/ProjectCard';
+import { ProjectPreviewModal } from '@/src/components/projects/ProjectPreviewModal';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { HERO_VISUAL_URL, SKILL_CATEGORIES } from '@/src/lib/constants';
 import { getPublishedProjects, getSkills } from '@/src/lib/firestore';
@@ -31,6 +32,7 @@ export function Home() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [resumeNotice, setResumeNotice] = useState(false);
   const [openCategory, setOpenCategory] = useState<string | null>(SKILL_CATEGORIES[0]);
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -522,6 +524,33 @@ export function Home() {
               to={`/projects/${primaryFeatured.slug}`}
               className="group relative block rounded-3xl overflow-hidden border border-white/10 hover:border-[#FF4D2D]/45 transition-colors duration-300 bg-[#121010]"
             >
+              {/* Browser Window Chrome Header */}
+              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-[#0D0B0B] border-b border-white/[0.07]">
+                <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF4D2D]/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F2B49A]/55" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                </div>
+                <div className="flex-1 min-w-0 px-3 py-1 rounded bg-[#060606] border border-white/[0.06] text-[11px] font-mono text-[#9B9590] truncate">
+                  {safeExternalHref(primaryFeatured.liveDemoUrl)
+                    ? safeExternalHref(primaryFeatured.liveDemoUrl)
+                    : `portfolio.local/projects/${primaryFeatured.slug}`}
+                </div>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setPreviewProject(primaryFeatured);
+                  }}
+                  aria-label={`Preview ${primaryFeatured.title}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-medium text-[#D7D2CC] hover:text-[#050505] hover:bg-[#FF4D2D] border border-white/10 hover:border-[#FF4D2D] transition-colors shrink-0 cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Preview</span>
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 <div className="lg:col-span-7">
                   <ProjectArtwork
@@ -552,10 +581,12 @@ export function Home() {
                         {primaryFeatured.technologies.slice(0, 6).join(' · ')}
                       </p>
                     )}
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[#F2B49A] group-hover:text-[#FF4D2D] transition-colors">
-                      <span>Explore case study</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#F2B49A] group-hover:text-[#FF4D2D] transition-colors">
+                        <span>Explore case study</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -564,7 +595,12 @@ export function Home() {
             {secondaryFeatured.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {secondaryFeatured.map((project, idx) => (
-                  <ProjectCard key={project.id} project={project} index={idx + 1} />
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={idx + 1}
+                    onPreview={setPreviewProject}
+                  />
                 ))}
               </div>
             )}
@@ -627,6 +663,11 @@ export function Home() {
           <RotatingBadge to="/contact" label="Get in Touch" size="md" />
         </div>
       </motion.section>
+
+      <ProjectPreviewModal
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
+      />
     </div>
   );
 }

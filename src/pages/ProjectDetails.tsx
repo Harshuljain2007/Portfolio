@@ -3,7 +3,10 @@ import { ArrowLeft, ExternalLink, Github, X } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
-import { ProjectArtwork } from '@/src/components/common/ProjectArtwork';
+import {
+  ProjectPreviewFrame,
+  ProjectPreviewModal,
+} from '@/src/components/projects/ProjectPreviewModal';
 import { getPublishedProjectBySlug } from '@/src/lib/firestore';
 import { formatTimestamp, resolveAssetUrl, safeExternalHref } from '@/src/lib/validation';
 import type { Project } from '@/src/types/portfolio';
@@ -14,6 +17,7 @@ export function ProjectDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [expandedPreview, setExpandedPreview] = useState(false);
 
   useEffect(() => {
     if (!slug) {
@@ -161,17 +165,13 @@ export function ProjectDetails() {
         )}
       </div>
 
-      {/* Hero Artwork */}
-      <div className="group rounded-3xl overflow-hidden portfolio-surface">
-        <ProjectArtwork
-          src={project.thumbnail}
-          title={project.title}
-          category={project.category}
-          slug={project.slug}
-          aspectClass="aspect-[16/9]"
-          duotone={false}
-        />
-      </div>
+      {/* Interactive Browser Preview Window */}
+      <ProjectPreviewFrame
+        project={project}
+        compact
+        defaultMode="overview"
+        onExpand={() => setExpandedPreview(true)}
+      />
 
       <div className="space-y-12">
         {project.fullDescription && (
@@ -318,6 +318,11 @@ export function ProjectDetails() {
           />
         </div>
       )}
+
+      <ProjectPreviewModal
+        project={expandedPreview ? project : null}
+        onClose={() => setExpandedPreview(false)}
+      />
     </article>
   );
 }

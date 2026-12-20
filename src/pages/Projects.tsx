@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import { EmptyState } from '@/src/components/common/EmptyState';
 import { LoadingState } from '@/src/components/common/LoadingState';
 import { ProjectCard } from '@/src/components/projects/ProjectCard';
+import { ProjectPreviewModal } from '@/src/components/projects/ProjectPreviewModal';
 import { PROJECT_CATEGORIES } from '@/src/lib/constants';
 import { getPublishedProjects } from '@/src/lib/firestore';
 import type { Project, ProjectCategory } from '@/src/types/portfolio';
@@ -14,6 +15,7 @@ export function Projects() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
   const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -158,7 +160,12 @@ export function Projects() {
       ) : filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={idx}
+              onPreview={setPreviewProject}
+            />
           ))}
         </div>
       ) : projects.length === 0 ? (
@@ -181,6 +188,11 @@ export function Projects() {
           }
         />
       )}
+
+      <ProjectPreviewModal
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
+      />
     </div>
   );
 }

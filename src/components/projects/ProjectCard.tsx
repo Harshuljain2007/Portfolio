@@ -1,16 +1,74 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProjectArtwork } from '@/src/components/common/ProjectArtwork';
+import { safeExternalHref } from '@/src/lib/validation';
 import type { Project } from '@/src/types/portfolio';
 
-export function ProjectCard({ project, index }: { project: Project; index?: number }) {
+function getMiniAddressLabel(project: Project): string {
+  const demoHref = safeExternalHref(project.liveDemoUrl);
+  if (demoHref) {
+    try {
+      return new URL(demoHref).hostname;
+    } catch {
+      return project.slug;
+    }
+  }
+  return `/${project.slug}`;
+}
+
+export function ProjectCard({
+  project,
+  index,
+  onPreview,
+}: {
+  project: Project;
+  index?: number;
+  onPreview?: (project: Project) => void;
+}) {
   const techPreview = project.technologies.slice(0, 4);
+  const hasLiveDemo = Boolean(safeExternalHref(project.liveDemoUrl));
+  const addressLabel = getMiniAddressLabel(project);
 
   return (
     <Link
       to={`/projects/${project.slug}`}
       className="group portfolio-surface rounded-2xl overflow-hidden flex flex-col transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#FF4D2D]/45 hover:-translate-y-1"
     >
+      {/* Mini Browser Window Preview Header */}
+      <div className="flex items-center gap-2 px-3.5 py-2.5 bg-[#0D0B0B] border-b border-white/[0.07]">
+        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+          <span className="w-2 h-2 rounded-full bg-[#FF4D2D]/80" />
+          <span className="w-2 h-2 rounded-full bg-[#F2B49A]/50" />
+          <span className="w-2 h-2 rounded-full bg-white/20" />
+        </div>
+
+        <div className="flex-1 min-w-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#060606] border border-white/[0.06] text-[10px] font-mono text-[#9B9590]">
+          {hasLiveDemo && (
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span className="truncate">{addressLabel}</span>
+        </div>
+
+        {onPreview && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              onPreview(project);
+            }}
+            aria-label={`Preview ${project.title}`}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium text-[#D7D2CC] hover:text-[#050505] hover:bg-[#FF4D2D] border border-white/10 hover:border-[#FF4D2D] transition-colors shrink-0 cursor-pointer"
+          >
+            <Eye className="w-3 h-3" />
+            <span>Preview</span>
+          </button>
+        )}
+      </div>
+
       <div className="relative">
         <ProjectArtwork
           src={project.thumbnail}
@@ -21,7 +79,7 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
           duotone
         />
         {typeof index === 'number' && (
-          <span className="absolute top-4 left-4 font-mono text-xs text-[#F5F3EF]/85 tabular-nums">
+          <span className="absolute top-3 left-3 font-mono text-xs text-[#F5F3EF]/85 tabular-nums">
             {String(index + 1).padStart(2, '0')}
           </span>
         )}
