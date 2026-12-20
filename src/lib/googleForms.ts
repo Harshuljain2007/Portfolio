@@ -27,6 +27,19 @@ export interface GoogleFormResponseEntry {
   answers: GoogleFormAnswerItem[];
 }
 
+export interface GoogleFormMapping {
+  responseUrl: string;
+  viewUrl: string;
+  nameEntry: string;
+  emailEntry: string;
+  subjectEntry: string;
+  messageEntry: string;
+  matchedBySentinel: boolean;
+}
+
+const ENTRY_KEY_REGEX = /^entry\.\d+$/;
+const FORM_SUBMIT_TIMEOUT_MS = 12000;
+
 export function isValidGoogleFormUrl(url: string): boolean {
   const trimmed = url.trim();
   if (!trimmed || trimmed.length > 500) return false;
@@ -80,6 +93,187 @@ export function toGoogleFormEmbedUrl(url: string): string | null {
     return parsed.toString();
   } catch {
     return null;
+  }
+}
+
+export function toGoogleFormViewUrl(url: string): string | null {
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 1000) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== 'docs.google.com') {
+      return null;
+    }
+    if (!parsed.pathname.startsWith('/forms/')) return null;
+    parsed.pathname = parsed.pathname.replace(/\/(edit|formResponse)\/?$/, '/viewform');
+    if (!parsed.pathname.endsWith('/viewform')) {
+      parsed.pathname = `${parsed.pathname.replace(/\/$/, '')}/viewform`;
+    }
+    parsed.search = '';
+    parsed.hash = '';
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function toGoogleFormResponseUrl(url: string): string | null {
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 1000) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== 'docs.google.com') {
+      return null;
+    }
+    if (!parsed.pathname.startsWith('/forms/d/')) return null;
+    if (/\/(viewform|edit|formResponse)\/?$/.test(parsed.pathname)) {
+      parsed.pathname = parsed.pathname.replace(
+        /\/(viewform|edit|formResponse)\/?$/,
+        '/formResponse'
+      );
+    } else {
+      parsed.pathname = `${parsed.pathname.replace(/\/$/, '')}/formResponse`;
+    }
+    parsed.search = '';
+    parsed.hash = '';
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Parses a Google Forms pre-filled link (Get pre-filled link) into the POST
+ * /formResponse endpoint and the four `entry.<digits>` field identifiers.
+ * Prefer sentinel values NAME, EMAIL, SUBJECT, MESSAGE for exact matching;
+ * falls back to positional order if 4+ distinct entry parameters are present.
+ */
+export function parseGoogleFormPrefillUrl(prefillUrl: string): GoogleFormMapping | null {
+  const trimmed = prefillUrl.trim();
+  if (!trimmed || trimmed.length > 1000) return null;
+
+  const responseUrl = toGoogleFormResponseUrl(trimmed);
+  const viewUrl = toGoogleFormViewUrl(trimmed);
+  if (!responseUrl || !viewUrl) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  const entries: Array<{ key: string; value: string }> = [];
+  const seenKeys = new Set<string>();
+  parsed.searchParams.forEach((rawValue, rawKey) => {
+    if (ENTRY_KEY_REGEX.test(rawKey) && !seenKeys.has(rawKey)) {
+      seenKeys.add(rawKey);
+      entries.push({ key: rawKey, value: rawValue.trim() });
+    }
+  });
+
+  if (entries.length < 4) return null;
+
+  const usedKeys = new Set<string>();
+  const findByTokens = (exactTokens: string[], partialTokens: string[]): string => {
+    for (const entry of entries) {
+      if (usedKeys.has(entry.key)) continue;
+      const normalized = entry.value.toLowerCase();
+      if (exactTokens.includes(normalized)) {
+        usedKeys.add(entry.key);
+        return entry.key;
+      }
+    }
+    for (const entry of entries) {
+      if (usedKeys.has(entry.key)) continue;
+      const normalized = entry.value.toLowerCase();
+      if (partialTokens.some((tok) => normalized.includes(tok))) {
+        usedKeys.add(entry.key);
+        return entry.key;
+      }
+    }
+    return '';
+  };
+
+  let nameEntry = findByTokens(['name', 'your name', 'full name'], ['name']);
+  let emailEntry = findByTokens(['email', 'e-mail', 'mail', 'your email'], ['email', '@', 'mail']);
+  let subjectEntry = findByTokens(['subject', 'topic', 'title'], ['subject', 'topic']);
+  let messageEntry = findByTokens(['message', 'msg', 'body', 'details'], ['message', 'msg', 'body']);
+
+  const matchedCount = [nameEntry, emailEntry, subjectEntry, messageEntry].filter(Boolean).length;
+  const matchedBySentinel = matchedCount === 4;
+
+  const remainingKeys = entries
+    .map((entry) => entry.key)
+    .filter((key) => !usedKeys.has(key));
+
+  let remIdx = 0;
+  if (!nameEntry && remainingKeys[remIdx]) nameEntry = remainingKeys[remIdx++];
+  if (!emailEntry && remainingKeys[remIdx]) emailEntry = remainingKeys[remIdx++];
+  if (!subjectEntry && remainingKeys[remIdx]) subjectEntry = remainingKeys[remIdx++];
+  if (!messageEntry && remainingKeys[remIdx]) messageEntry = remainingKeys[remIdx++];
+
+  if (!nameEntry || !emailEntry || !subjectEntry || !messageEntry) {
+    return null;
+  }
+
+  return {
+    responseUrl,
+    viewUrl,
+    nameEntry,
+    emailEntry,
+    subjectEntry,
+    messageEntry,
+    matchedBySentinel,
+  };
+}
+
+export function isValidOptionalGoogleFormPrefillUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  return parseGoogleFormPrefillUrl(trimmed) !== null;
+}
+
+export async function submitToGoogleForm(
+  mapping: GoogleFormMapping,
+  payload: {
+    senderName: string;
+    senderEmail: string;
+    subject: string;
+    message: string;
+  }
+): Promise<void> {
+  if (!toGoogleFormResponseUrl(mapping.responseUrl)) {
+    throw new Error('Invalid Google Form response endpoint.');
+  }
+
+  const params = new URLSearchParams();
+  params.set(mapping.nameEntry, payload.senderName);
+  params.set(mapping.emailEntry, payload.senderEmail);
+  params.set(mapping.subjectEntry, payload.subject);
+  params.set(mapping.messageEntry, payload.message);
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), FORM_SUBMIT_TIMEOUT_MS);
+
+  try {
+    // Google Forms /formResponse does not send CORS headers; no-cors yields an opaque response on success.
+    await fetch(mapping.responseUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+      },
+      body: params.toString(),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error('Google Form submission timed out. Please try again.');
+    }
+    throw new Error('Could not reach Google Forms. Please check your connection and try again.');
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 

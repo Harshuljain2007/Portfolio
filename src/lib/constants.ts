@@ -98,6 +98,7 @@ export const DEFAULT_PUBLIC_PROFILE: PublicProfileInput = {
   resumeUrl: '',
   googleFormUrl: '',
   googleFormId: '',
+  googleFormPrefillUrl: '',
 };
 
 export const COLLECTION_LIMITS = {

@@ -207,6 +207,7 @@ export async function getPublicProfile(): Promise<PublicProfile> {
       resumeUrl: String(data.resumeUrl ?? ''),
       googleFormUrl: String(data.googleFormUrl ?? ''),
       googleFormId: String(data.googleFormId ?? ''),
+      googleFormPrefillUrl: String(data.googleFormPrefillUrl ?? ''),
       updatedAt: data.updatedAt ?? null,
       updatedBy: String(data.updatedBy ?? ''),
     };
@@ -612,6 +613,7 @@ export async function savePublicProfile(input: PublicProfileInput): Promise<void
       resumeUrl: clampString(input.resumeUrl, 500),
       googleFormUrl: clampString(input.googleFormUrl, 500),
       googleFormId: clampString(input.googleFormId, 128),
+      googleFormPrefillUrl: clampString(input.googleFormPrefillUrl, 1000),
       updatedAt: serverTimestamp(),
       updatedBy: uid,
     });

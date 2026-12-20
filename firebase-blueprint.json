@@ -161,6 +161,7 @@
         "resumeUrl": { "type": "string", "maxLength": 500 },
         "googleFormUrl": { "type": "string", "maxLength": 500 },
         "googleFormId": { "type": "string", "maxLength": 128 },
+        "googleFormPrefillUrl": { "type": "string", "maxLength": 1000 },
         "updatedAt": { "type": "string", "format": "date-time" },
         "updatedBy": { "type": "string", "maxLength": 128 }
       },

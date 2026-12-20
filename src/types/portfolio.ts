@@ -135,6 +135,7 @@ export interface PublicProfile {
   resumeUrl: string;
   googleFormUrl: string;
   googleFormId: string;
+  googleFormPrefillUrl: string;
   updatedAt?: Timestamp | null;
   updatedBy: string;
 }

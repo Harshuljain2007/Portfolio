@@ -5,7 +5,9 @@ import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { getFirestoreErrorMessage, savePublicProfile } from '@/src/lib/firestore';
 import {
   extractGoogleFormId,
+  isValidOptionalGoogleFormPrefillUrl,
   isValidOptionalGoogleFormUrl,
+  parseGoogleFormPrefillUrl,
 } from '@/src/lib/googleForms';
 import { isValidOptionalEmail, isValidOptionalUrl } from '@/src/lib/validation';
 import type { PublicProfileInput } from '@/src/types/portfolio';
@@ -29,6 +31,7 @@ export function ProfileManager() {
     resumeUrl: profile.resumeUrl,
     googleFormUrl: profile.googleFormUrl,
     googleFormId: profile.googleFormId,
+    googleFormPrefillUrl: profile.googleFormPrefillUrl,
   });
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
@@ -62,6 +65,7 @@ export function ProfileManager() {
       resumeUrl: profile.resumeUrl,
       googleFormUrl: profile.googleFormUrl,
       googleFormId: profile.googleFormId,
+      googleFormPrefillUrl: profile.googleFormPrefillUrl,
     });
   }, [profile, dirty]);
 
@@ -92,6 +96,12 @@ export function ProfileManager() {
     }
     if (!isValidOptionalGoogleFormUrl(form.googleFormUrl)) {
       setError('Google Form URL must be a valid https://docs.google.com/forms/... or https://forms.gle/... link.');
+      return;
+    }
+    if (!isValidOptionalGoogleFormPrefillUrl(form.googleFormPrefillUrl)) {
+      setError(
+        'Pre-filled Google Form link must be an https://docs.google.com/forms/... URL containing at least 4 entry.<id> parameters (Name, Email, Subject, Message).'
+      );
       return;
     }
 
@@ -298,6 +308,59 @@ export function ProfileManager() {
                 className={`${inputClass} font-mono`}
               />
             </Field>
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <Field label="Google Form Pre-filled Link (connects custom Quick Message UI directly to Google Forms)">
+              <input
+                maxLength={1000}
+                value={form.googleFormPrefillUrl}
+                onChange={(e) => {
+                  const nextPrefill = e.target.value;
+                  const parsed = parseGoogleFormPrefillUrl(nextPrefill);
+                  const detectedId = extractGoogleFormId(nextPrefill);
+                  setDirty(true);
+                  setForm((prev) => ({
+                    ...prev,
+                    googleFormPrefillUrl: nextPrefill,
+                    googleFormUrl: prev.googleFormUrl || parsed?.viewUrl || '',
+                    googleFormId: prev.googleFormId || detectedId || '',
+                  }));
+                }}
+                placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&entry.111=NAME&entry.222=EMAIL&entry.333=SUBJECT&entry.444=MESSAGE"
+                className={`${inputClass} font-mono text-xs`}
+              />
+            </Field>
+            <p className="text-[11px] text-[#9B9590] leading-relaxed">
+              In Google Forms: open your form → <span className="text-[#D7D2CC]">⋮ → Get pre-filled link</span> →
+              type <span className="font-mono text-[#D7D2CC]">NAME</span>,{' '}
+              <span className="font-mono text-[#D7D2CC]">EMAIL</span>,{' '}
+              <span className="font-mono text-[#D7D2CC]">SUBJECT</span>,{' '}
+              <span className="font-mono text-[#D7D2CC]">MESSAGE</span> → click{' '}
+              <span className="text-[#D7D2CC]">Get link</span> → paste above.
+            </p>
+            {form.googleFormPrefillUrl.trim() && (() => {
+              const mapping = parseGoogleFormPrefillUrl(form.googleFormPrefillUrl);
+              if (!mapping) {
+                return (
+                  <p className="text-xs text-amber-300">
+                    Could not find 4 entry IDs yet. Make sure all 4 fields are filled before copying the pre-filled link.
+                  </p>
+                );
+              }
+              return (
+                <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-[11px] text-emerald-200 space-y-1">
+                  <p className="font-medium">
+                    {mapping.matchedBySentinel
+                      ? 'All 4 fields matched automatically (custom Quick Message will submit straight into Google Forms).'
+                      : '4 fields detected by position (for guaranteed mapping, use NAME, EMAIL, SUBJECT, MESSAGE).'}
+                  </p>
+                  <p className="font-mono text-emerald-200/80 break-all">
+                    Name: {mapping.nameEntry} · Email: {mapping.emailEntry} · Subject: {mapping.subjectEntry} · Message: {mapping.messageEntry}
+                  </p>
+                </div>
+              );
+            })()}
           </div>
         </div>
 
