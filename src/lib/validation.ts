@@ -17,21 +17,48 @@ export function sanitizeSlug(value: string): string {
     .replace(/^-|-$/g, '');
 }
 
-export function isValidOptionalUrl(url: string): boolean {
+const BARE_SCHEME_REGEX = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+
+/**
+ * Normalizes an optional external URL (auto-prefixing https:// when users paste
+ * bare domains like github.com/username or linkedin.com/in/username).
+ * Returns null when the input is non-empty and unsafe or malformed.
+ */
+export function normalizeOptionalUrl(url: string): string | null {
   const trimmed = url.trim();
-  if (!trimmed) return true;
+  if (!trimmed) return '';
+  if (trimmed.length > 500 || /\s/.test(trimmed)) return null;
   if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/')) {
-    return trimmed.length <= 500;
+    return trimmed;
   }
+
+  let candidate = trimmed;
+  if (!BARE_SCHEME_REGEX.test(candidate)) {
+    // Only auto-prefix when it clearly starts with a domain name (e.g. github.com/...)
+    if (/^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+([/?#].*)?$/.test(candidate)) {
+      candidate = `https://${candidate}`;
+    } else {
+      return null;
+    }
+  }
+
   try {
-    const parsed = new URL(trimmed);
-    return (
-      (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
-      trimmed.length <= 500
-    );
+    const parsed = new URL(candidate);
+    if (
+      (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') ||
+      !parsed.hostname.includes('.') ||
+      parsed.toString().length > 500
+    ) {
+      return null;
+    }
+    return parsed.toString();
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function isValidOptionalUrl(url: string): boolean {
+  return normalizeOptionalUrl(url) !== null;
 }
 
 export function isValidEmail(email: string): boolean {
@@ -66,17 +93,9 @@ export function parseCommaList(value: string, maxItems: number, maxItemLength = 
 }
 
 export function safeExternalHref(url: string): string | null {
-  const trimmed = url.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  const normalized = normalizeOptionalUrl(url);
+  if (!normalized || normalized.startsWith('/')) return null;
+  return normalized;
 }
 
 export function resolveAssetUrl(url: string): string {

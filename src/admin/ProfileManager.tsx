@@ -9,7 +9,7 @@ import {
   isValidOptionalGoogleFormUrl,
   parseGoogleFormPrefillUrl,
 } from '@/src/lib/googleForms';
-import { isValidOptionalEmail, isValidOptionalUrl } from '@/src/lib/validation';
+import { isValidOptionalEmail, normalizeOptionalUrl } from '@/src/lib/validation';
 import type { PublicProfileInput } from '@/src/types/portfolio';
 
 export function ProfileManager() {
@@ -82,32 +82,54 @@ export function ProfileManager() {
       setError('Public contact email must be valid or left blank.');
       return;
     }
-    if (!isValidOptionalUrl(form.githubUrl)) {
-      setError('GitHub URL must be a valid http(s) URL.');
+
+    const normalizedGithubUrl = normalizeOptionalUrl(form.githubUrl);
+    if (normalizedGithubUrl === null) {
+      setError('GitHub URL is invalid. Example: https://github.com/Harshuljain2007');
       return;
     }
-    if (!isValidOptionalUrl(form.linkedinUrl)) {
-      setError('LinkedIn URL must be a valid http(s) URL.');
+
+    const normalizedLinkedinUrl = normalizeOptionalUrl(form.linkedinUrl);
+    if (normalizedLinkedinUrl === null) {
+      setError('LinkedIn URL is invalid. Example: https://linkedin.com/in/your-username');
       return;
     }
-    if (!isValidOptionalUrl(form.resumeUrl)) {
+
+    const normalizedResumeUrl = normalizeOptionalUrl(form.resumeUrl);
+    if (normalizedResumeUrl === null) {
       setError('Resume URL must be a valid http(s) URL.');
       return;
     }
-    if (!isValidOptionalGoogleFormUrl(form.googleFormUrl)) {
+
+    const cleanedGoogleFormUrl = form.googleFormUrl.trim();
+    if (!isValidOptionalGoogleFormUrl(cleanedGoogleFormUrl)) {
       setError('Google Form URL must be a valid https://docs.google.com/forms/... or https://forms.gle/... link.');
       return;
     }
-    if (!isValidOptionalGoogleFormPrefillUrl(form.googleFormPrefillUrl)) {
+
+    const cleanedPrefillUrl = form.googleFormPrefillUrl.trim();
+    if (!isValidOptionalGoogleFormPrefillUrl(cleanedPrefillUrl)) {
       setError(
         'Pre-filled Google Form link must be an https://docs.google.com/forms/... URL containing at least 4 entry.<id> parameters (Name, Email, Subject, Message).'
       );
       return;
     }
 
+    const payload: PublicProfileInput = {
+      ...form,
+      contactEmail: form.contactEmail.trim(),
+      githubUrl: normalizedGithubUrl,
+      linkedinUrl: normalizedLinkedinUrl,
+      resumeUrl: normalizedResumeUrl,
+      googleFormUrl: cleanedGoogleFormUrl,
+      googleFormId: form.googleFormId.trim(),
+      googleFormPrefillUrl: cleanedPrefillUrl,
+    };
+
     setSaving(true);
     try {
-      await savePublicProfile(form);
+      await savePublicProfile(payload);
+      setForm(payload);
       setDirty(false);
       await refreshProfile();
       setNotice('Public profile updated successfully.');
@@ -134,7 +156,7 @@ export function ProfileManager() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="portfolio-surface rounded-2xl p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSave} noValidate className="portfolio-surface rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Display Name *">
             <input
@@ -364,7 +386,17 @@ export function ProfileManager() {
           </div>
         </div>
 
-        <div className="pt-2">
+        <div className="pt-2 space-y-3">
+          {error && (
+            <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+              {error}
+            </div>
+          )}
+          {notice && (
+            <div role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+              {notice}
+            </div>
+          )}
           <button
             type="submit"
             disabled={saving}
