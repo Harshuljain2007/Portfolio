@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
-import { CheckCircle2, FileSpreadsheet, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, FileSpreadsheet, Github, Linkedin, Mail, Send, X } from 'lucide-react';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { sendContactEmailNotification } from '@/src/lib/contactEmail';
 import { getFirestoreErrorMessage, submitContactMessage } from '@/src/lib/firestore';
@@ -18,8 +19,29 @@ export function Contact() {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+  const [successModalOpen, setSuccessModalOpen] = useState(false);
+  const [successMessage, setSuccessMessage] = useState(
+    'Thanks for reaching out. Your message has been received and Harshul will get back to you soon.'
+  );
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!successModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSuccessModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [successModalOpen]);
+
+  const showSuccessPopup = (
+    copy = 'Thanks for reaching out. Your message has been received and Harshul will get back to you soon.'
+  ) => {
+    setSuccessMessage(copy);
+    setSuccessModalOpen(true);
+  };
 
   const githubHref = safeExternalHref(profile.githubUrl);
   const linkedinHref = safeExternalHref(profile.linkedinUrl);
@@ -32,10 +54,10 @@ export function Contact() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
-    setSubmittedNotice(null);
+    setSuccessModalOpen(false);
 
     if (honeypot.trim().length > 0) {
-      setSubmittedNotice('Message received. Thank you for reaching out.');
+      showSuccessPopup();
       return;
     }
 
@@ -96,16 +118,10 @@ export function Contact() {
         setMessage('');
         setHoneypot('');
 
-        if (formSent && dbSaved) {
-          setSubmittedNotice(
-            'Message sent via Google Forms and saved privately for Harshul.'
-          );
-        } else if (formSent) {
-          setSubmittedNotice('Message submitted successfully via Google Forms.');
-        } else {
-          setSubmittedNotice('Message saved privately in the Admin Dashboard.');
-          if (formResult.status === 'rejected' && formResult.reason instanceof Error) {
-            setError(`Google Forms delivery note: ${formResult.reason.message}`);
+        if (formSent || dbSaved) {
+          showSuccessPopup();
+          if (!formSent && formResult.status === 'rejected' && formResult.reason instanceof Error) {
+            setError(`Delivery note: ${formResult.reason.message}`);
           }
         }
         return;
@@ -158,20 +174,14 @@ export function Contact() {
       setMessage('');
       setHoneypot('');
 
-      if (emailOutcome.delivered && dbSaved) {
-        setSubmittedNotice(
-          "Message sent! It has been delivered to Harshul's inbox and saved privately."
-        );
-      } else if (emailOutcome.delivered) {
-        setSubmittedNotice("Message sent directly to Harshul's email inbox.");
+      if (emailOutcome.delivered) {
+        showSuccessPopup();
       } else if (emailOutcome.needsActivation) {
-        setSubmittedNotice(
-          'Message saved privately. Check Gmail (including Spam/Promotions) to click FormSubmit’s one-time Activate link so emails start arriving.'
+        showSuccessPopup(
+          'Your message has been received. Inbox forwarding is awaiting one-time activation.'
         );
       } else {
-        setSubmittedNotice(
-          'Message saved privately in the Admin Dashboard.'
-        );
+        showSuccessPopup();
         if (emailOutcome.errorMessage) {
           setError(`Email forwarding note: ${emailOutcome.errorMessage}`);
         }
@@ -387,16 +397,6 @@ export function Contact() {
               </p>
             )}
 
-            {submittedNotice && (
-              <div
-                role="status"
-                className="flex items-center gap-2.5 text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-3"
-              >
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>{submittedNotice}</span>
-              </div>
-            )}
-
             <button
               type="submit"
               disabled={submitting}
@@ -408,6 +408,64 @@ export function Contact() {
           </form>
         </section>
       </div>
+
+      <AnimatePresence>
+        {successModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSuccessModalOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="message-sent-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative w-full max-w-sm portfolio-surface rounded-3xl p-7 text-center space-y-5 shadow-2xl border border-white/10"
+            >
+              <button
+                type="button"
+                onClick={() => setSuccessModalOpen(false)}
+                aria-label="Close confirmation popup"
+                className="absolute top-4 right-4 p-1.5 rounded-full text-[#9B9590] hover:text-[#F5F3EF] hover:bg-white/[0.06] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="mx-auto w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+                <CheckCircle2 className="w-7 h-7 text-emerald-400" />
+              </div>
+
+              <div className="space-y-2">
+                <h2
+                  id="message-sent-title"
+                  className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF]"
+                >
+                  Message <span className="font-editorial text-[#F2B49A] font-normal">Sent.</span>
+                </h2>
+                <p className="text-sm text-[#9B9590] leading-relaxed">
+                  {successMessage}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSuccessModalOpen(false)}
+                className="w-full inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-[#050505] bg-[#FF4D2D] hover:bg-[#FF6447] transition-colors cursor-pointer"
+              >
+                Done
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
