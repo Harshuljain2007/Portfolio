@@ -34,12 +34,12 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Minimal lowercase wordmark with orange dot signature */}
+        {/* Zone 1: Minimal wordmark with orange dot signature */}
         <Link
           to="/"
           className="font-display text-xl font-bold tracking-[-0.03em] text-white hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
         >
-          harshul<span className="text-[#FF5B22]">.</span>
+          Harshul<span className="text-[#FF5B22]">.</span>
         </Link>
 
         {/* Zone 2: Clean single-line navigation links */}

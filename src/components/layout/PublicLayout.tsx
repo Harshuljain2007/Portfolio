@@ -29,7 +29,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <Link to="/" className="font-display text-lg font-bold tracking-tight text-white">
-                {(profile.fullName || 'Harshul Jain').toLowerCase()}
+                {profile.fullName || 'Harshul Jain'}
                 <span className="text-[#FF5B22]">.</span>
               </Link>
               <p className="text-xs text-[#8A8A8A]">
